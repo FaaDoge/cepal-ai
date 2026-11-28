@@ -117,6 +117,28 @@ export const openApiSpec = {
         summary: 'Finalizar turno de riego registrando lámina en mm (PB-15, PB-16)',
         responses: { '200': { description: 'Turno en estado Finalizado (inmutable)' } }
       }
+    },
+    '/api/v1/phytosanitary': {
+      post: {
+        summary: 'Almacenar evaluación fitosanitaria generada por el módulo diagnosticador IA (PB-20 a PB-25)',
+        responses: {
+          '201': { description: 'Evaluación almacenada' },
+          '200': { description: 'Evaluación existente retornada de forma idempotente' }
+        }
+      },
+      get: {
+        summary: 'Consultar historial de evaluaciones fitosanitarias con filtros (PB-28)',
+        responses: { '200': { description: 'Listado de evaluaciones y dictámenes' } }
+      }
+    },
+    '/api/v1/phytosanitary/{id}': {
+      get: {
+        summary: 'Consultar detalle y dictamen de una evaluación fitosanitaria propia (PB-28)',
+        responses: {
+          '200': { description: 'Detalle de evaluación' },
+          '404': { description: 'No encontrada o pertenece a otro agricultor' }
+        }
+      }
     }
   }
 };

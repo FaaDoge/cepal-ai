@@ -14,6 +14,13 @@ enum IrrigationStatus {
   COMPLETED
 }
 
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
 model User {
   id           String   @id @default(uuid()) @db.Uuid
   email        String   @unique
@@ -25,6 +32,7 @@ model User {
   zones       Zone[]
   lots        Lot[]
   irrigations IrrigationShift[]
+  evaluations PhytosanitaryEvaluation[]
 
   @@map("users")
 }
@@ -41,9 +49,10 @@ model Zone {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user        User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
   lots        Lot[]
   irrigations IrrigationShift[]
+  evaluations PhytosanitaryEvaluation[]
 
   @@unique([userId, clientId])
   @@unique([userId, name])
@@ -61,9 +70,10 @@ model Lot {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  zone        Zone              @relation(fields: [zoneId], references: [id], onDelete: Cascade)
-  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  zone        Zone                      @relation(fields: [zoneId], references: [id], onDelete: Cascade)
+  user        User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
   irrigations IrrigationShift[]
+  evaluations PhytosanitaryEvaluation[]
 
   @@unique([userId, clientId])
   @@unique([zoneId, name])
@@ -96,4 +106,29 @@ model IrrigationShift {
   @@index([userId, status])
   @@index([userId, zoneId, lotId, createdAt])
   @@map("irrigation_shifts")
+}
+
+model PhytosanitaryEvaluation {
+  id             String    @id @default(uuid()) @db.Uuid
+  clientId       String    @map("client_id") @db.Uuid
+  userId         String    @map("user_id") @db.Uuid
+  zoneId         String    @map("zone_id") @db.Uuid
+  lotId          String    @map("lot_id") @db.Uuid
+  diseaseName    String    @map("disease_name")
+  confidencePct  Float     @map("confidence_pct")
+  riskLevel      RiskLevel @map("risk_level")
+  verdict        String
+  imageRef       String?   @map("image_ref")
+  evaluatedAt    DateTime  @default(now()) @map("evaluated_at")
+  timezoneOffset String    @default("-04:00") @map("timezone_offset")
+  createdAt      DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  zone Zone @relation(fields: [zoneId], references: [id], onDelete: Cascade)
+  lot  Lot  @relation(fields: [lotId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, clientId])
+  @@index([userId, zoneId, lotId, evaluatedAt])
+  @@index([userId, riskLevel])
+  @@map("phytosanitary_evaluations")
 }

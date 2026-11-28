@@ -1,6 +1,6 @@
 # Especificación 003-historial-fitosanitario — Almacenamiento y Consulta de Evaluaciones Fitosanitarias
 
-- **Estado:** borrador
+- **Estado:** implementado
 - **Fecha:** 2026-11-28
 - **Cobertura:** Épica 4 (PB-20, PB-21, PB-22, PB-23, PB-24, PB-25, PB-28 / HU-15 a HU-21)
 
