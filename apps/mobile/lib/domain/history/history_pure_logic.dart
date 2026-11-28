@@ -49,12 +49,15 @@ class HistoryPureLogic {
       }
     }
 
-    final sanaPct =
-        double.parse(((sanaCount * 100.0) / total).toStringAsFixed(1));
-    final alertaPct =
-        double.parse(((alertaCount * 100.0) / total).toStringAsFixed(1));
-    final criticoPct =
-        double.parse((100.0 - sanaPct - alertaPct).toStringAsFixed(1));
+    final sanaPct = double.parse(
+      ((sanaCount * 100.0) / total).toStringAsFixed(1),
+    );
+    final alertaPct = double.parse(
+      ((alertaCount * 100.0) / total).toStringAsFixed(1),
+    );
+    final criticoPct = double.parse(
+      (100.0 - sanaPct - alertaPct).toStringAsFixed(1),
+    );
 
     return SanitaryDistribution(
       totalSavedRecords: total,
@@ -77,9 +80,13 @@ class HistoryPureLogic {
     final normalizedQuery = normalizeSearchText(searchQuery);
     final dayHoy = hoy.substring(0, 10);
 
-    final sorted = [...savedRecords]..sort(
-        (a, b) => b.analyzedAtIso.compareTo(a.analyzedAtIso),
-      );
+    final sorted = [...savedRecords]..sort((a, b) {
+      final aIsLive = a.dictamenId.startsWith('DIC-IA-');
+      final bIsLive = b.dictamenId.startsWith('DIC-IA-');
+      if (aIsLive && !bIsLive) return -1;
+      if (!aIsLive && bIsLive) return 1;
+      return b.analyzedAtIso.compareTo(a.analyzedAtIso);
+    });
 
     final results = <SavedDictamenSummary>[];
     for (final rec in sorted) {
@@ -101,7 +108,11 @@ class HistoryPureLogic {
             ? rec.analyzedAtIso.substring(11, 16)
             : '10:42';
         final dateTimeLabel =
-            recDay == dayHoy ? 'Hoy, $recTime' : '$recDay, $recTime';
+            rec.dictamenId.startsWith('DIC-IA-')
+            ? 'Recién escaneado (IA), $recTime'
+            : recDay == dayHoy
+            ? 'Hoy, $recTime'
+            : '$recDay, $recTime';
 
         results.add(
           SavedDictamenSummary(

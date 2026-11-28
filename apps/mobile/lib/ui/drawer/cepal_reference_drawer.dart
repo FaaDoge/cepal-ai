@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../controllers/drawer/reference_drawer_controller.dart';
+import '../../data/remote/cepal_cloud_connector.dart';
 import '../shell/cepal_vector_icons.dart';
 import '../theme/cepal_theme_tokens.dart';
 import 'catalog_section_widget.dart';
@@ -7,17 +8,19 @@ import 'field_capture_guide_widget.dart';
 import 'offline_diagnostics_card_widget.dart';
 import 'support_and_api_config_widget.dart';
 
-/// Panel Lateral completo de Referencia, Diagnóstico Offline y Soporte (HU-02 / SPEC-002).
+/// Panel Lateral completo de Referencia, Estado de Servicios Cloud y Soporte (HU-02 / SPEC-002).
 class CepalReferenceDrawer extends StatelessWidget {
   const CepalReferenceDrawer({
     super.key,
     required this.controller,
     this.onCloseDrawer,
+    this.onContactSupport,
     this.hoy = '2026-11-28T12:00:00-04:00',
   });
 
   final ReferenceDrawerController controller;
   final VoidCallback? onCloseDrawer;
+  final VoidCallback? onContactSupport;
   final String hoy;
 
   @override
@@ -62,12 +65,14 @@ class CepalReferenceDrawer extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 10.0),
-                      const Expanded(
+                      Expanded(
                         child: Text(
-                          'Catálogo Cepal',
-                          key: Key('drawer_header_title'),
+                          CepalCloudConnector.instance.isEnabled
+                              ? 'Panel Cepal'
+                              : 'Catálogo Cepal',
+                          key: const Key('drawer_header_title'),
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 16.0,
                             fontWeight: FontWeight.w700,
                             color: CepalThemeTokens.berry,
@@ -102,12 +107,35 @@ class CepalReferenceDrawer extends StatelessWidget {
                   child: ListView(
                     padding: const EdgeInsets.all(16.0),
                     children: [
-                      CatalogSectionWidget(
-                        entries: status.diseaseCatalog,
-                        isExpanded: controller.isCatalogExpanded,
-                        onToggleExpand: controller.toggleCatalogExpanded,
-                      ),
-                      const SizedBox(height: 18.0),
+                      if (controller.lastFeedbackMessage != null) ...[
+                        Container(
+                          margin: const EdgeInsets.only(bottom: 12.0),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12.0,
+                            vertical: 8.0,
+                          ),
+                          decoration: BoxDecoration(
+                            color: CepalThemeTokens.lime.withValues(alpha: 0.4),
+                            borderRadius: BorderRadius.circular(12.0),
+                          ),
+                          child: Text(
+                            controller.lastFeedbackMessage!,
+                            style: const TextStyle(
+                              fontSize: 12.0,
+                              fontWeight: FontWeight.w700,
+                              color: CepalThemeTokens.onLimeText,
+                            ),
+                          ),
+                        ),
+                      ],
+                      if (!CepalCloudConnector.instance.isEnabled) ...[
+                        CatalogSectionWidget(
+                          entries: status.diseaseCatalog,
+                          isExpanded: controller.isCatalogExpanded,
+                          onToggleExpand: controller.toggleCatalogExpanded,
+                        ),
+                        const SizedBox(height: 18.0),
+                      ],
                       OfflineDiagnosticsCardWidget(
                         foliarModelLabel:
                             stateMap['foliarModelStatusLabel'] as String,
@@ -115,10 +143,8 @@ class CepalReferenceDrawer extends StatelessWidget {
                             stateMap['brixyStatusLabel'] as String,
                         savedReportsLabel:
                             stateMap['savedReportsLabel'] as String,
-                        canClearCache:
-                            stateMap['canClearTempCache'] as bool,
-                        onClearCache: () =>
-                            controller.clearTemporaryCache(hoy),
+                        canClearCache: stateMap['canClearTempCache'] as bool,
+                        onClearCache: () => controller.clearTemporaryCache(hoy),
                       ),
                       const SizedBox(height: 18.0),
                       FieldCaptureGuideWidget(
@@ -129,11 +155,13 @@ class CepalReferenceDrawer extends StatelessWidget {
                         isApiExpanded: controller.isApiSectionExpanded,
                         maskedApiKeyPreview: status.maskedApiKeyPreview,
                         apiKeyError: controller.apiKeyError,
-                        onToggleApiExpand:
-                            controller.toggleApiSectionExpanded,
+                        onToggleApiExpand: controller.toggleApiSectionExpanded,
                         onSaveApiKey: (rawKey) =>
                             controller.saveApiKey(rawKey, hoy),
-                        onContactSupport: () {},
+                        onContactSupport: () {
+                          Navigator.of(context).maybePop();
+                          onContactSupport?.call();
+                        },
                       ),
                     ],
                   ),

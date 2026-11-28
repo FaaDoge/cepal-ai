@@ -4,3 +4,5 @@ analyzer:
     deprecated_member_use: ignore
   exclude:
     - build/**
+    - android/**
+    - web/**

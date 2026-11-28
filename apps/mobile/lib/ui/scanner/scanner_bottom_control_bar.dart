@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import '../shell/cepal_vector_icons.dart';
 import '../theme/cepal_theme_tokens.dart';
 
-/// Barra inferior de 3 controles circulares exactos a Stitch (`01-escaner-foliar.html`):
-/// Izquierda: Galería (Lime #D4E990, 64x64 dp)
-/// Centro: Obturador (Berry #902C4E, 96x96 dp)
-/// Derecha: Ajustes de cámara (Berry Container #F6E1E8, 64x64 dp)
+/// Barra inferior de 3 controles del Escáner Foliar:
+/// Izquierda: Subir foto desde Galería (Lime #D4E990, icono de galería de fotos)
+/// Centro: Obturador de Cámara (Berry #902C4E, icono de cámara)
+/// Derecha: Ajustes de cámara y cuartel (Berry Container #F6E1E8, icono de ajustes)
 class ScannerBottomControlBar extends StatelessWidget {
   const ScannerBottomControlBar({
     super.key,
@@ -23,18 +23,21 @@ class ScannerBottomControlBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
+      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 6.0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // Izquierda: Botón Galería (Lime 64x64 dp)
+          // Izquierda: Botón Subir Foto / Galería (Lime 60x60 dp)
           SizedBox(
-            width: 64.0,
-            height: 64.0,
+            width: 60.0,
+            height: 60.0,
             child: Material(
               color: CepalThemeTokens.lime,
               shape: const CircleBorder(
-                side: BorderSide(color: CepalThemeTokens.limeHover, width: 2.0),
+                side: BorderSide(
+                  color: CepalThemeTokens.limeHover,
+                  width: 2.0,
+                ),
               ),
               child: InkWell(
                 key: const Key('scanner_gallery_btn'),
@@ -42,21 +45,23 @@ class ScannerBottomControlBar extends StatelessWidget {
                 onTap: isEnabled ? onTapGallery : null,
                 child: const Center(
                   child: CepalVectorIcon(
-                    iconKey: 'lucide_scan_vector',
+                    iconKey: 'lucide_image_vector',
                     color: CepalThemeTokens.onLimeText,
-                    size: 24.0,
+                    size: 26.0,
                   ),
                 ),
               ),
             ),
           ),
 
-          // Centro: Botón Obturador Primario (Berry 96x96 dp)
+          // Centro: Botón Obturador Primario (Berry 84x84 dp)
           SizedBox(
-            width: 96.0,
-            height: 96.0,
+            width: 84.0,
+            height: 84.0,
             child: Material(
-              color: CepalThemeTokens.berry,
+              color: isEnabled
+                  ? CepalThemeTokens.berry
+                  : CepalThemeTokens.berry.withValues(alpha: 0.5),
               shape: const CircleBorder(
                 side: BorderSide(color: Colors.white, width: 4.0),
               ),
@@ -66,7 +71,7 @@ class ScannerBottomControlBar extends StatelessWidget {
                 customBorder: const CircleBorder(),
                 onTap: isEnabled ? onTapShutter : null,
                 child: Padding(
-                  padding: const EdgeInsets.all(10.0),
+                  padding: const EdgeInsets.all(8.0),
                   child: Container(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
@@ -74,7 +79,7 @@ class ScannerBottomControlBar extends StatelessWidget {
                     ),
                     alignment: Alignment.center,
                     child: const CepalVectorIcon(
-                      iconKey: 'lucide_scan_vector',
+                      iconKey: 'lucide_camera_vector',
                       color: Colors.white,
                       size: 32.0,
                     ),
@@ -84,10 +89,10 @@ class ScannerBottomControlBar extends StatelessWidget {
             ),
           ),
 
-          // Derecha: Botón Ajustes de Cámara (Berry Container 64x64 dp)
+          // Derecha: Botón Ajustes de Cámara y Cuartel (Berry Container 60x60 dp)
           SizedBox(
-            width: 64.0,
-            height: 64.0,
+            width: 60.0,
+            height: 60.0,
             child: Material(
               color: CepalThemeTokens.berryContainer,
               shape: CircleBorder(
@@ -102,7 +107,7 @@ class ScannerBottomControlBar extends StatelessWidget {
                 onTap: isEnabled ? onTapSettings : null,
                 child: const Center(
                   child: CepalVectorIcon(
-                    iconKey: 'lucide_menu_vector',
+                    iconKey: 'lucide_sliders_vector',
                     color: CepalThemeTokens.berry,
                     size: 24.0,
                   ),

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../domain/brixy_chat/brixy_chat_message.dart';
-import '../shell/cepal_vector_icons.dart';
 import '../theme/cepal_theme_tokens.dart';
 
 /// Sugerencias rápidas horizontales en Lime (`#D4E990` con texto `#2F3B12`) y barra de entrada
@@ -112,8 +111,8 @@ class _BrixyQuickSuggestionsAndInputBarState
                     customBorder: const CircleBorder(),
                     onTap: _submit,
                     child: const Center(
-                      child: CepalVectorIcon(
-                        iconKey: 'check',
+                      child: Icon(
+                        Icons.send_rounded,
                         color: Colors.white,
                         size: 18.0,
                       ),

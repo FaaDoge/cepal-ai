@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import '../../data/remote/cepal_cloud_connector.dart';
 import '../../domain/dictamen/dictamen_pure_logic.dart';
 import '../../domain/dictamen/foliar_dictamen_report.dart';
 import '../../domain/dictamen/local_dictamen_repository.dart';
@@ -51,6 +52,10 @@ class DictamenReportController extends ChangeNotifier {
     _activeReport = _repository.saveDictamenLocally(_activeReport, hoy);
     _toastMessage = 'Dictamen guardado en historial local';
     notifyListeners();
+
+    if (CepalCloudConnector.instance.isEnabled) {
+      CepalCloudConnector.instance.syncFullBatch(dictamenes: [_activeReport]);
+    }
   }
 
   void consultBrixy(String hoy) {

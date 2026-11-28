@@ -7,5 +7,7 @@ export const phytosanitaryRouter = Router();
 phytosanitaryRouter.use(authMiddleware);
 
 phytosanitaryRouter.post('/', PhytosanitaryController.createEvaluation);
+phytosanitaryRouter.post('/analyze', PhytosanitaryController.analyzeWithAiEngine);
+phytosanitaryRouter.post('/chat', PhytosanitaryController.chatWithAiEngine);
 phytosanitaryRouter.get('/', PhytosanitaryController.listEvaluations);
 phytosanitaryRouter.get('/:id', PhytosanitaryController.getEvaluationById);
