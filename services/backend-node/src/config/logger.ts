@@ -1,0 +1,19 @@
+import pino from 'pino';
+import { env } from './env';
+
+export const logger = pino({
+  level: env.NODE_ENV === 'test' ? 'silent' : env.LOG_LEVEL,
+  redact: {
+    paths: [
+      'password',
+      'passwordHash',
+      'req.headers.authorization',
+      'headers.authorization',
+      'token',
+      '*.password',
+      '*.passwordHash'
+    ],
+    censor: '[REDACTED]'
+  },
+  timestamp: pino.stdTimeFunctions.isoTime
+});
