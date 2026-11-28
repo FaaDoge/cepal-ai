@@ -4,6 +4,7 @@ import swaggerUi from 'swagger-ui-express';
 import { openApiSpec } from './config/swagger';
 import { authRouter } from './routes/auth.routes';
 import { zoneRouter } from './routes/zone.routes';
+import { irrigationRouter } from './routes/irrigation.routes';
 import { errorMiddleware } from './middlewares/error.middleware';
 
 export const app = express();
@@ -26,5 +27,6 @@ app.get('/api/docs.json', (_req, res) => {
 
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/zones', zoneRouter);
+app.use('/api/v1/irrigations', irrigationRouter);
 
 app.use(errorMiddleware);

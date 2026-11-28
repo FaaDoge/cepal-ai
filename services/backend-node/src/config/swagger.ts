@@ -78,6 +78,45 @@ export const openApiSpec = {
           '404': { description: 'Zona no encontrada' }
         }
       }
+    },
+    '/api/v1/irrigations': {
+      post: {
+        summary: 'Crear turno de riego con soporte idempotente por clientId (PB-11, PB-16)',
+        responses: {
+          '201': { description: 'Turno de riego creado' },
+          '200': { description: 'Turno existente retornado de forma idempotente' }
+        }
+      }
+    },
+    '/api/v1/irrigations/current': {
+      get: {
+        summary: 'Consultar estado actual de riegos (Activo, Programado, En pausa) (PB-18)',
+        responses: { '200': { description: 'Listado de turnos vigentes' } }
+      }
+    },
+    '/api/v1/irrigations/history': {
+      get: {
+        summary: 'Consultar historial inmutable de turnos de riego (PB-19)',
+        responses: { '200': { description: 'Historial cronológico de turnos' } }
+      }
+    },
+    '/api/v1/irrigations/{id}/start': {
+      patch: {
+        summary: 'Iniciar o reanudar turno de riego (PB-13)',
+        responses: { '200': { description: 'Turno en estado Activo' } }
+      }
+    },
+    '/api/v1/irrigations/{id}/pause': {
+      patch: {
+        summary: 'Pausar turno de riego activo (PB-14)',
+        responses: { '200': { description: 'Turno en estado En pausa' } }
+      }
+    },
+    '/api/v1/irrigations/{id}/complete': {
+      patch: {
+        summary: 'Finalizar turno de riego registrando lámina en mm (PB-15, PB-16)',
+        responses: { '200': { description: 'Turno en estado Finalizado (inmutable)' } }
+      }
     }
   }
 };

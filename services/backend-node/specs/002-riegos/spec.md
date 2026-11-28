@@ -1,6 +1,6 @@
 # Especificación 002-riegos — Gestión de Turnos e Historial de Riego
 
-- **Estado:** borrador
+- **Estado:** implementado
 - **Fecha:** 2026-11-28
 - **Cobertura:** Épica 3 (PB-11, PB-13, PB-14, PB-15, PB-16, PB-18, PB-19 / HU-08 a HU-14)
 
