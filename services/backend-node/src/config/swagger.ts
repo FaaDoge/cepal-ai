@@ -139,6 +139,24 @@ export const openApiSpec = {
           '404': { description: 'No encontrada o pertenece a otro agricultor' }
         }
       }
+    },
+    '/api/v1/sync/check': {
+      post: {
+        summary: 'Identificar qué clientIds ya fueron sincronizados y cuáles siguen pendientes (PB-29)',
+        responses: { '200': { description: 'Clasificación synced vs pendingClientIds' } }
+      }
+    },
+    '/api/v1/sync/batch': {
+      post: {
+        summary: 'Sincronización por lotes offline-first con idempotencia y aislamiento de fallos por ítem (PB-30 a PB-35)',
+        responses: { '200': { description: 'Resumen de lote y resultados por clientId' } }
+      }
+    },
+    '/api/v1/sync/pull': {
+      get: {
+        summary: 'Descarga consolidada o incremental (?since=) del estado del agricultor (PB-36)',
+        responses: { '200': { description: 'Estado consolidado de zonas, riegos y evaluaciones' } }
+      }
     }
   }
 };

@@ -1,6 +1,6 @@
 # Especificación 004-sync-offline — Sincronización Offline-First por Lotes e Idempotencia
 
-- **Estado:** borrador
+- **Estado:** implementado
 - **Fecha:** 2026-11-28
 - **Cobertura:** Épica 5 (PB-29, PB-30, PB-31, PB-32, PB-33, PB-34, PB-35, PB-36 / HU-22 a HU-29)
 

@@ -6,12 +6,13 @@ import { authRouter } from './routes/auth.routes';
 import { zoneRouter } from './routes/zone.routes';
 import { irrigationRouter } from './routes/irrigation.routes';
 import { phytosanitaryRouter } from './routes/phytosanitary.routes';
+import { syncRouter } from './routes/sync.routes';
 import { errorMiddleware } from './middlewares/error.middleware';
 
 export const app = express();
 
 app.use(cors());
-app.use(express.json({ limit: '2mb' }));
+app.use(express.json({ limit: '5mb' }));
 
 app.get('/api/v1/health', (_req, res) => {
   res.status(200).json({
@@ -30,5 +31,6 @@ app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/zones', zoneRouter);
 app.use('/api/v1/irrigations', irrigationRouter);
 app.use('/api/v1/phytosanitary', phytosanitaryRouter);
+app.use('/api/v1/sync', syncRouter);
 
 app.use(errorMiddleware);
