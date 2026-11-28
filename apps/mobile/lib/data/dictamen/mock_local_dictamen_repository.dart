@@ -3,6 +3,32 @@ import '../../domain/dictamen/foliar_dictamen_report.dart';
 import '../../domain/dictamen/local_dictamen_repository.dart';
 
 class MockLocalDictamenRepository implements LocalDictamenRepository {
+  MockLocalDictamenRepository({bool startEmpty = false}) {
+    if (startEmpty) {
+      _recordsById.clear();
+    }
+  }
+
+  static const FoliarDictamenReport _fallbackReport = FoliarDictamenReport(
+    dictamenId: 'DIC-EMPTY',
+    isSavedLocally: false,
+    imagePath: 'assets/mocks/leaf_healthy.jpg',
+    riskLevel: 'sana',
+    riskBadgeLabel: 'Sin escaneos',
+    confidencePercent: 0,
+    severityLevel: 'Nula',
+    affectedFoliarAreaPercent: 0,
+    blockName: 'Viñedo',
+    lotName: 'Sin registros',
+    analyzedAtIso: '2026-11-28T12:00:00-04:00',
+    pathogenCommonName: 'Sin evaluación seleccionada',
+    pathogenScientificName: 'Vitis vinifera',
+    categoryKey: 'hoja_sana',
+    causalAgentDescription: 'Realice un escaneo foliar para generar un dictamen.',
+    observedSymptoms: [],
+    agronomicManagementPlan: [],
+  );
+
   final Map<String, FoliarDictamenReport> _recordsById = {
     'DIC-2026-0042': const FoliarDictamenReport(
       dictamenId: 'DIC-2026-0042',
@@ -151,7 +177,17 @@ class MockLocalDictamenRepository implements LocalDictamenRepository {
 
   @override
   FoliarDictamenReport getDictamenById(String dictamenId) {
-    return _recordsById[dictamenId] ?? _recordsById['DIC-2026-0042']!;
+    if (_recordsById.containsKey(dictamenId)) {
+      return _recordsById[dictamenId]!;
+    }
+    if (_recordsById.isNotEmpty) {
+      return _recordsById.values.first;
+    }
+    return _fallbackReport;
+  }
+
+  void clearAll() {
+    _recordsById.clear();
   }
 
   @override

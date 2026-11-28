@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import '../../data/remote/cepal_cloud_connector.dart';
 import '../shell/cepal_vector_icons.dart';
 import '../theme/cepal_theme_tokens.dart';
 
-/// Tarjeta de Diagnóstico Offline y Almacenamiento fiel al Drawer de Stitch (HU-02).
+/// Tarjeta de Estado de Servicios Cloud & Almacenamiento (prioriza Online sobre Offline).
 class OfflineDiagnosticsCardWidget extends StatelessWidget {
   const OfflineDiagnosticsCardWidget({
     super.key,
@@ -21,14 +22,18 @@ class OfflineDiagnosticsCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isLive = CepalCloudConnector.instance.isEnabled;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 4.0),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4.0),
           child: Text(
-            'DIAGNÓSTICO OFFLINE Y ALMACENAMIENTO',
-            style: TextStyle(
+            isLive
+                ? 'ESTADO DEL SISTEMA'
+                : 'DIAGNÓSTICO OFFLINE Y ALMACENAMIENTO',
+            style: const TextStyle(
               fontSize: 11.5,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.5,
@@ -48,11 +53,13 @@ class OfflineDiagnosticsCardWidget extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'Modelo local foliar',
+                      isLive
+                          ? 'Diagnóstico de hojas'
+                          : 'Modelo local foliar',
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 12.0,
                         color: CepalThemeTokens.onSurfaceTertiaryLight,
                       ),
@@ -79,7 +86,7 @@ class OfflineDiagnosticsCardWidget extends StatelessWidget {
                         ),
                         const SizedBox(width: 4.0),
                         Text(
-                          foliarModelLabel,
+                          isLive ? 'Conectado' : foliarModelLabel,
                           key: const Key('drawer_foliar_model_badge'),
                           style: const TextStyle(
                             fontSize: 11.5,
@@ -95,11 +102,13 @@ class OfflineDiagnosticsCardWidget extends StatelessWidget {
               const SizedBox(height: 10.0),
               Row(
                 children: [
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'Conexión Brixy IA',
+                      isLive
+                          ? 'Respaldo de tus datos'
+                          : 'Conexión Brixy IA',
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 12.0,
                         color: CepalThemeTokens.onSurfaceTertiaryLight,
                       ),
@@ -112,17 +121,25 @@ class OfflineDiagnosticsCardWidget extends StatelessWidget {
                       vertical: 4.0,
                     ),
                     decoration: BoxDecoration(
-                      color: CepalThemeTokens.warningBg,
+                      color: isLive
+                          ? CepalThemeTokens.lime
+                          : CepalThemeTokens.warningBg,
                       borderRadius: CepalThemeTokens.pillRadius,
-                      border: Border.all(color: CepalThemeTokens.warningBorder),
+                      border: Border.all(
+                        color: isLive
+                            ? CepalThemeTokens.limeHover
+                            : CepalThemeTokens.warningBorder,
+                      ),
                     ),
                     child: Text(
-                      brixyConnectionLabel,
+                      isLive ? 'Al día' : brixyConnectionLabel,
                       key: const Key('drawer_brixy_connection_badge'),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11.5,
-                        fontWeight: FontWeight.w600,
-                        color: CepalThemeTokens.warningText,
+                        fontWeight: FontWeight.w700,
+                        color: isLive
+                            ? CepalThemeTokens.onLimeText
+                            : CepalThemeTokens.warningText,
                       ),
                     ),
                   ),

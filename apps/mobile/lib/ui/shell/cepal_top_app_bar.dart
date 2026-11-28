@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import '../../data/remote/cepal_cloud_connector.dart';
 import '../theme/cepal_theme_tokens.dart';
 import 'cepal_vector_icons.dart';
 
-/// Barra superior fija de Cepal VidSana siguiendo fielmente Stitch y HU-01.
+/// Barra superior fija de Cepal VidSana con acceso interactivo a Sesión JWT y Sincronización Cloud.
 class CepalTopAppBar extends StatelessWidget implements PreferredSizeWidget {
   const CepalTopAppBar({
     super.key,
@@ -19,6 +20,120 @@ class CepalTopAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Size get preferredSize => const Size.fromHeight(64.0);
+
+  void _showAccountAndSyncDialog(BuildContext context) {
+    final emailCtrl = TextEditingController(
+      text: CepalCloudConnector.instance.currentEmail,
+    );
+    final passCtrl = TextEditingController(text: 'passwordSeguro2026');
+    final nameCtrl = TextEditingController(
+      text: CepalCloudConnector.instance.currentFarmerName,
+    );
+    String statusMsg = CepalCloudConnector.instance.isBackendConnected
+        ? '✓ Tu cuenta está conectada y tus datos están respaldados'
+        : 'Ingresa tus datos para respaldar tus diagnósticos y riegos';
+
+    showDialog<void>(
+      context: context,
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (ctx, setModalState) {
+            return AlertDialog(
+              title: const Text(
+                'Mi Cuenta de Productor',
+                style: TextStyle(
+                  fontSize: 16.0,
+                  fontWeight: FontWeight.w700,
+                  color: CepalThemeTokens.berry,
+                ),
+              ),
+              content: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(10.0),
+                      decoration: BoxDecoration(
+                        color: CepalThemeTokens.lime.withValues(alpha: 0.35),
+                        borderRadius: BorderRadius.circular(12.0),
+                      ),
+                      child: Text(
+                        statusMsg,
+                        style: const TextStyle(
+                          fontSize: 12.0,
+                          fontWeight: FontWeight.w700,
+                          color: CepalThemeTokens.onLimeText,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12.0),
+                    TextField(
+                      controller: nameCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Tu nombre',
+                        isDense: true,
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 10.0),
+                    TextField(
+                      controller: emailCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Correo electrónico',
+                        isDense: true,
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 10.0),
+                    TextField(
+                      controller: passCtrl,
+                      obscureText: true,
+                      decoration: const InputDecoration(
+                        labelText: 'Contraseña',
+                        isDense: true,
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: const Text('Cerrar'),
+                ),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: CepalThemeTokens.berry,
+                    foregroundColor: Colors.white,
+                  ),
+                  onPressed: () async {
+                    setModalState(() {
+                      statusMsg =
+                          'Conectando tu cuenta y guardando tus datos...';
+                    });
+                    final ok = await CepalCloudConnector.instance
+                        .switchFarmerAccount(
+                          email: emailCtrl.text.trim(),
+                          password: passCtrl.text,
+                          name: nameCtrl.text.trim(),
+                        );
+                    setModalState(() {
+                      statusMsg = ok
+                          ? '✓ Cuenta conectada como ${nameCtrl.text.trim()}'
+                          : 'No se pudo conectar en este momento. Tus datos siguen guardados en el celular.';
+                    });
+                  },
+                  child: const Text('Guardar y Conectar'),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +166,7 @@ class CepalTopAppBar extends StatelessWidget implements PreferredSizeWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // Botón Izquierdo: Menú Lateral (48x48 dp touch target, pill-rounded)
+                // Botón Izquierdo: Menú Lateral
                 SizedBox(
                   width: 48.0,
                   height: 48.0,
@@ -78,7 +193,7 @@ class CepalTopAppBar extends StatelessWidget implements PreferredSizeWidget {
                   ),
                 ),
 
-                // Centro: Marca Cepal con icono vectorial de racimo/vid
+                // Centro: Marca Cepal
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -113,54 +228,62 @@ class CepalTopAppBar extends StatelessWidget implements PreferredSizeWidget {
                   ],
                 ),
 
-                // Derecha: Botón Modo Oscuro (Luna/Sol) y Perfil
+                // Derecha: Perfil Interactivo (Botón de tema oculto)
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    SizedBox(
-                      width: 48.0,
-                      height: 48.0,
-                      child: Material(
-                        color: Colors.transparent,
-                        shape: const StadiumBorder(),
-                        child: InkWell(
-                          key: const Key('cepal_theme_toggle_btn'),
-                          customBorder: const StadiumBorder(),
-                          onTap: onToggleTheme,
-                          child: Container(
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border: Border.all(color: borderColor),
-                            ),
-                            alignment: Alignment.center,
-                            child: CepalVectorIcon(
-                              key: ValueKey(
-                                isDarkMode ? 'sun_vector' : 'moon_vector',
+                    if (!CepalCloudConnector.instance.isEnabled) ...[
+                      SizedBox(
+                        width: 48.0,
+                        height: 48.0,
+                        child: Material(
+                          color: Colors.transparent,
+                          shape: const StadiumBorder(),
+                          child: InkWell(
+                            key: const Key('cepal_theme_toggle_btn'),
+                            customBorder: const StadiumBorder(),
+                            onTap: onToggleTheme,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(color: borderColor),
                               ),
-                              iconKey: isDarkMode ? 'sun_vector' : 'moon_vector',
-                              color: iconColor,
-                              size: 20.0,
+                              alignment: Alignment.center,
+                              child: CepalVectorIcon(
+                                key: ValueKey(
+                                  isDarkMode ? 'sun_vector' : 'moon_vector',
+                                ),
+                                iconKey: isDarkMode
+                                    ? 'sun_vector'
+                                    : 'moon_vector',
+                                color: iconColor,
+                                size: 20.0,
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 8.0),
+                      const SizedBox(width: 8.0),
+                    ],
                     Semantics(
                       label: 'Perfil de $operatorName',
-                      child: Container(
-                        key: const Key('cepal_profile_badge'),
-                        width: 40.0,
-                        height: 40.0,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: primaryBerry,
-                        ),
-                        alignment: Alignment.center,
-                        child: const CepalVectorIcon(
-                          iconKey: 'lucide_user_vector',
-                          color: Colors.white,
-                          size: 18.0,
+                      child: InkWell(
+                        customBorder: const CircleBorder(),
+                        onTap: () => _showAccountAndSyncDialog(context),
+                        child: Container(
+                          key: const Key('cepal_profile_badge'),
+                          width: 40.0,
+                          height: 40.0,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: primaryBerry,
+                          ),
+                          alignment: Alignment.center,
+                          child: const CepalVectorIcon(
+                            iconKey: 'lucide_user_vector',
+                            color: Colors.white,
+                            size: 18.0,
+                          ),
                         ),
                       ),
                     ),

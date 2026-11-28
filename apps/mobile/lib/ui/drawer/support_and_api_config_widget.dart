@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../data/remote/cepal_cloud_connector.dart';
 import '../theme/cepal_theme_tokens.dart';
 
 /// Sección de Soporte Agronómico y Configuración de Clave de API / Asistente en línea (HU-02).
@@ -42,7 +43,7 @@ class _SupportAndApiConfigWidgetState extends State<SupportAndApiConfigWidget> {
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 4.0),
           child: Text(
-            'SOPORTE Y CONFIGURACIÓN',
+            'AYUDA Y ASESORÍA',
             style: TextStyle(
               fontSize: 11.5,
               fontWeight: FontWeight.w700,
@@ -76,7 +77,7 @@ class _SupportAndApiConfigWidgetState extends State<SupportAndApiConfigWidget> {
                   ),
                   onPressed: widget.onContactSupport,
                   child: const Text(
-                    'Contactar soporte agronómico',
+                    'Consultar con el asesor agrícola',
                     style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w700,
@@ -84,43 +85,46 @@ class _SupportAndApiConfigWidgetState extends State<SupportAndApiConfigWidget> {
                   ),
                 ),
               ),
-              const SizedBox(height: 10.0),
-              InkWell(
-                key: const Key('drawer_api_config_toggle_btn'),
-                borderRadius: CepalThemeTokens.pillRadius,
-                onTap: widget.onToggleApiExpand,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8.0,
-                    vertical: 10.0,
-                  ),
-                  child: Row(
-                    children: [
-                      const Expanded(
-                        child: Text(
-                          'Clave de API / Asistente en línea',
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12.0,
-                            fontWeight: FontWeight.w600,
-                            color: CepalThemeTokens.berry,
+              if (!CepalCloudConnector.instance.isEnabled) ...[
+                const SizedBox(height: 10.0),
+                InkWell(
+                  key: const Key('drawer_api_config_toggle_btn'),
+                  borderRadius: CepalThemeTokens.pillRadius,
+                  onTap: widget.onToggleApiExpand,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8.0,
+                      vertical: 10.0,
+                    ),
+                    child: Row(
+                      children: [
+                        const Expanded(
+                          child: Text(
+                            'Clave de API / Asistente en línea',
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 12.0,
+                              fontWeight: FontWeight.w600,
+                              color: CepalThemeTokens.berry,
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 8.0),
-                      Text(
-                        widget.isApiExpanded ? 'Ocultar' : 'Configurar',
-                        style: const TextStyle(
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w700,
-                          color: CepalThemeTokens.onSurfaceSecondaryLight,
+                        const SizedBox(width: 8.0),
+                        Text(
+                          widget.isApiExpanded ? 'Ocultar' : 'Configurar',
+                          style: const TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w700,
+                            color: CepalThemeTokens.onSurfaceSecondaryLight,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              if (widget.isApiExpanded) ...[
+              ],
+              if (!CepalCloudConnector.instance.isEnabled &&
+                  widget.isApiExpanded) ...[
                 const SizedBox(height: 8.0),
                 Text(
                   'Activa: ${widget.maskedApiKeyPreview}',

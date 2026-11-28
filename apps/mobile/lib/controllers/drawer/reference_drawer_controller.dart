@@ -1,5 +1,6 @@
-import 'package:flutter/painting.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart';
+import '../../data/remote/cepal_cloud_connector.dart';
 import '../../domain/drawer/drawer_pure_logic.dart';
 import '../../domain/drawer/offline_system_status.dart';
 import '../../domain/drawer/system_reference_repository.dart';
@@ -31,7 +32,7 @@ class ReferenceDrawerController extends ChangeNotifier {
         status: _status,
         isCatalogExpanded: _isCatalogExpanded,
         isApiSectionExpanded: _isApiSectionExpanded,
-        hasNetwork: false,
+        hasNetwork: CepalCloudConnector.instance.isEnabled,
         hoy: _hoy,
       );
 
@@ -48,8 +49,10 @@ class ReferenceDrawerController extends ChangeNotifier {
 
   void clearTemporaryCache(String hoy) {
     _hoy = hoy;
-    final transition =
-        DrawerPureLogic.computeCacheClearTransition(_status, hoy);
+    final transition = DrawerPureLogic.computeCacheClearTransition(
+      _status,
+      hoy,
+    );
     _status = _repository.clearTemporaryCache(hoy);
     try {
       PaintingBinding.instance.imageCache.clear();

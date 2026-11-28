@@ -10,6 +10,9 @@ import 'data/brixy_chat/mock_brixy_chat_repository.dart';
 import 'data/dictamen/mock_local_dictamen_repository.dart';
 import 'data/drawer/mock_system_reference_repository.dart';
 import 'data/irrigation/mock_irrigation_repository.dart';
+import 'data/remote/cepal_cloud_connector.dart';
+import 'data/remote/http_transport_io.dart'
+    if (dart.library.html) 'data/remote/http_transport_web.dart';
 import 'data/scanner/mock_foliar_scanner_repository.dart';
 import 'data/shell/mock_shell_preferences_repository.dart';
 import 'domain/shell/cepal_main_tab.dart';
@@ -21,10 +24,12 @@ import 'ui/scanner/foliar_scanner_screen.dart';
 import 'ui/shell/cepal_app_shell_screen.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  CepalCloudConnector.instance.enableLiveIntegration();
   runApp(const CepalVidSanaApp());
 }
 
-/// Aplicación Móvil Offline-First Cepal VidSana ensamblando las 7 especificaciones SDD (HU-01 a HU-07).
+/// Aplicación Móvil Cepal VidSana conectada en tiempo real a Cloud Run IA y Backend PostgreSQL.
 class CepalVidSanaApp extends StatefulWidget {
   const CepalVidSanaApp({
     super.key,
@@ -49,7 +54,9 @@ class _CepalVidSanaAppState extends State<CepalVidSanaApp> {
   @override
   void initState() {
     super.initState();
-    final dictamenRepo = MockLocalDictamenRepository();
+    final isLive = CepalCloudConnector.instance.isEnabled;
+    final dictamenRepo = MockLocalDictamenRepository(startEmpty: isLive);
+    final irrigationRepo = MockIrrigationRepository(startEmpty: isLive);
 
     _shellController = AppShellController(
       repository: MockShellPreferencesRepository(),
@@ -82,6 +89,10 @@ class _CepalVidSanaAppState extends State<CepalVidSanaApp> {
     _scannerController = FoliarScannerController(
       repository: MockFoliarScannerRepository(),
       initialHoy: widget.hoy,
+      onNewAiDictamenCreated: (report, hoy) {
+        dictamenRepo.saveDictamenLocally(report, hoy);
+        _historyController.clearFilters(hoy);
+      },
       onRedirectToDictamen: (dictamenId, hoy) {
         _dictamenController.loadDictamen(dictamenId, hoy);
         _historyController.openDictamenDetail(dictamenId, hoy);
@@ -89,9 +100,27 @@ class _CepalVidSanaAppState extends State<CepalVidSanaApp> {
       },
     );
     _irrigationController = IrrigationControlController(
-      repository: MockIrrigationRepository(),
+      repository: irrigationRepo,
       initialHoy: widget.hoy,
     );
+
+    if (CepalCloudConnector.instance.isEnabled) {
+      getJsonPlatform('${CepalCloudConnector.defaultAiEngineBaseUrl}/health');
+      CepalCloudConnector.instance.bootstrapSessionAndInitialSync(
+        initialParcels: const [],
+        initialDictamenes: const [],
+        onRemoteDictamenesPulled: (remoteReports) {
+          for (final r in remoteReports) {
+            dictamenRepo.saveDictamenLocally(r, widget.hoy);
+          }
+          _historyController.clearFilters(widget.hoy);
+        },
+        onRemoteParcelsPulled: (remoteParcels) {
+          irrigationRepo.replaceParcels(remoteParcels);
+          _irrigationController.replaceParcelsFromBackend(remoteParcels);
+        },
+      );
+    }
   }
 
   @override
@@ -117,6 +146,13 @@ class _CepalVidSanaAppState extends State<CepalVidSanaApp> {
         drawer: CepalReferenceDrawer(
           controller: _drawerController,
           hoy: widget.hoy,
+          onContactSupport: () {
+            _shellController.selectTab(CepalMainTab.aiAgent, widget.hoy);
+            _brixyController.sendUserMessage(
+              'Necesito soporte técnico agronómico para el manejo de mi viñedo.',
+              widget.hoy,
+            );
+          },
         ),
         scannerTabBuilder: (_) => FoliarScannerScreen(
           controller: _scannerController,

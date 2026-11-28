@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../domain/history/sanitary_distribution.dart';
-import '../shell/cepal_vector_icons.dart';
 import '../theme/cepal_theme_tokens.dart';
 
 /// Tarjeta resumen de estado sanitario con barra segmentada (`Sana`, `Alerta`, `Crítico`)
@@ -33,48 +32,48 @@ class SanitarySummaryCardWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  Container(
-                    width: 44.0,
-                    height: 44.0,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: CepalThemeTokens.lime,
-                    ),
-                    alignment: Alignment.center,
-                    child: const CepalVectorIcon(
-                      iconKey: 'check',
-                      color: CepalThemeTokens.onLimeText,
-                      size: 22.0,
-                    ),
-                  ),
-                  const SizedBox(width: 12.0),
-                  const Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Historial Local',
-                        style: TextStyle(
-                          fontSize: 17.0,
-                          fontWeight: FontWeight.w700,
-                          color: CepalThemeTokens.onSurfaceLight,
-                        ),
-                      ),
-                      Text(
-                        'Guardado en dispositivo • Sin conexión',
-                        style: TextStyle(
-                          fontSize: 12.0,
-                          fontWeight: FontWeight.w500,
-                          color: CepalThemeTokens.onSurfaceTertiaryLight,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+              Container(
+                width: 42.0,
+                height: 42.0,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: CepalThemeTokens.lime,
+                ),
+                alignment: Alignment.center,
+                child: const Icon(
+                  Icons.fact_check_outlined,
+                  color: CepalThemeTokens.onLimeText,
+                  size: 20.0,
+                ),
               ),
+              const SizedBox(width: 12.0),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Historial de Escaneos',
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 16.0,
+                        fontWeight: FontWeight.w700,
+                        color: CepalThemeTokens.onSurfaceLight,
+                      ),
+                    ),
+                    Text(
+                      'Sincronizado en línea',
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12.0,
+                        fontWeight: FontWeight.w500,
+                        color: CepalThemeTokens.onSurfaceTertiaryLight,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8.0),
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12.0,

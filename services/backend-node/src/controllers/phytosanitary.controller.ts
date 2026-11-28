@@ -4,6 +4,11 @@ import {
   queryEvaluationsSchema
 } from '../schemas/phytosanitary.schema';
 import { uuidParamSchema } from '../schemas/zone.schema';
+import {
+  aiAnalyzeRequestSchema,
+  aiChatRequestSchema,
+  AiIntegrationService
+} from '../services/ai_integration.service';
 import { PhytosanitaryService } from '../services/phytosanitary.service';
 import { UnauthorizedError } from '../utils/errors';
 
@@ -22,6 +27,39 @@ export class PhytosanitaryController {
         evaluation,
         idempotent: isIdempotentHit
       });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public static async analyzeWithAiEngine(
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> {
+    try {
+      if (!req.user) throw new UnauthorizedError();
+      const validated = aiAnalyzeRequestSchema.parse(req.body);
+      const result = await AiIntegrationService.analyzeAndPersist(
+        req.user.id,
+        validated
+      );
+      res.status(result.idempotent ? 200 : 201).json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  public static async chatWithAiEngine(
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> {
+    try {
+      if (!req.user) throw new UnauthorizedError();
+      const validated = aiChatRequestSchema.parse(req.body);
+      const result = await AiIntegrationService.askBrixyChat(validated);
+      res.status(200).json(result);
     } catch (error) {
       next(error);
     }

@@ -3,6 +3,16 @@ import '../../domain/irrigation/irrigation_repository.dart';
 import '../../domain/irrigation/parcel_irrigation_unit.dart';
 
 class MockIrrigationRepository implements IrrigationRepository {
+  MockIrrigationRepository({bool startEmpty = false}) {
+    if (startEmpty) {
+      _parcels = [];
+    }
+  }
+
+  void replaceParcels(List<ParcelIrrigationUnit> parcels) {
+    _parcels = List<ParcelIrrigationUnit>.from(parcels);
+  }
+
   List<ParcelIrrigationUnit> _parcels = const [
     ParcelIrrigationUnit(
       parcelId: 'ZONE-1',

@@ -34,6 +34,7 @@ class DictamenReportView extends StatelessWidget {
                 confidenceBadge: stateMap['confidenceBadge'] as String,
                 locationBadge: stateMap['locationBadge'] as String,
                 dateTimeBadge: stateMap['dateTimeBadge'] as String,
+                imagePath: report.imagePath,
                 onBack: () => controller.onBackToHistoryList?.call(),
               ),
               const SizedBox(height: 16.0),
@@ -52,7 +53,8 @@ class DictamenReportView extends StatelessWidget {
               VerifiableManagementPlanList(
                 steps: report.agronomicManagementPlan,
                 actionsCountBadge: stateMap['actionsCountBadge'] as String,
-                onToggleStep: (stepId) => controller.togglePlanStep(stepId, hoy),
+                onToggleStep: (stepId) =>
+                    controller.togglePlanStep(stepId, hoy),
               ),
               const SizedBox(height: 16.0),
               DictamenActionFooter(

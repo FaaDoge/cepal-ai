@@ -36,7 +36,7 @@ void main() {
       );
 
       // CA-01: Tarjeta resumen de estado sanitario
-      expect(find.text('Historial Local'), findsOneWidget);
+      expect(find.textContaining('Historial'), findsOneWidget);
       expect(find.text('4 registros'), findsOneWidget);
       expect(find.text('Sana 25%'), findsOneWidget);
       expect(find.text('Alerta 50%'), findsOneWidget);

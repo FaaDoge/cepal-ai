@@ -22,13 +22,13 @@ class MockBrixyChatRepository implements BrixyChatRepository {
         text:
             'Tras precipitaciones primaverales superiores a 10 mm, el riesgo de infección primaria por Plasmopara viticola aumenta. Te recomiendo este protocolo preventivo:',
         timestampIso: '2026-11-28T09:42:10-04:00',
-        isOfflineGenerated: true,
+        isOfflineGenerated: false,
         actionCards: [
           BrixyActionCard(
             category: 'preventive_application',
             title: 'Aplicación preventiva cúprica',
             recommendation:
-                'Aplica hidróxido de cobre o caldo bordelés en cuanto el terreno permita el paso, cubriendo el envés foliar tras el lavado por lluvia.',
+                'Aplica Ridomil Gold MZ 68 WG (50 g por mochila de 20L) o Cupravit cubriendo el envés foliar tras el lavado por lluvia.',
             vectorIconKey: 'spray_shield_vector',
           ),
           BrixyActionCard(
@@ -42,7 +42,7 @@ class MockBrixyChatRepository implements BrixyChatRepository {
             category: 'field_monitoring',
             title: 'Monitoreo de humedad',
             recommendation:
-                'Vigila horas de humectación foliar (> 4 h) y temperaturas nocturnas superiores a 12 °C en las próximas 48 horas.',
+                'Disponible en casas agropecuarias del Mercado Campesino de Tarija (Av. Panamericana), Agripac, Mainter, Ciagro y Uriondo.',
             vectorIconKey: 'magnifying_leaf_vector',
           ),
         ],

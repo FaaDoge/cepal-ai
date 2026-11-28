@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../domain/scanner/camera_parameters.dart';
 import '../theme/cepal_theme_tokens.dart';
 
-/// Panel ligero de ajustes de cámara (Flash, Zoom y Cuartel/Lote) fiel a Stitch (HU-03).
+/// Panel de ajustes de cámara (Flash y Zoom) (HU-03).
 class CameraSettingsBottomSheet extends StatelessWidget {
   const CameraSettingsBottomSheet({
     super.key,
@@ -32,7 +32,7 @@ class CameraSettingsBottomSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           const Text(
-            'Parámetros de Cámara y Lote',
+            'Parámetros de Cámara',
             style: TextStyle(
               fontSize: 13.0,
               fontWeight: FontWeight.w700,
@@ -107,58 +107,8 @@ class CameraSettingsBottomSheet extends StatelessWidget {
               );
             }).toList(growable: false),
           ),
-          const SizedBox(height: 8.0),
-          // Selector de Cuartel y Lote
-          Wrap(
-            spacing: 8.0,
-            children: [
-              _PlotChip(
-                label: 'Cuartel Norte - Lote 4',
-                isSelected: parameters.plotSummary == 'Cuartel Norte - Lote 4',
-                onTap: () => onSelectPlot('Cuartel Norte', 'Lote 4'),
-              ),
-              _PlotChip(
-                label: 'Cuartel Sur - Lote 2',
-                isSelected: parameters.plotSummary == 'Cuartel Sur - Lote 2',
-                onTap: () => onSelectPlot('Cuartel Sur', 'Lote 2'),
-              ),
-            ],
-          ),
         ],
       ),
-    );
-  }
-}
-
-class _PlotChip extends StatelessWidget {
-  const _PlotChip({
-    required this.label,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return ActionChip(
-      label: Text(
-        label,
-        style: TextStyle(
-          fontSize: 11.5,
-          fontWeight: FontWeight.w700,
-          color: isSelected
-              ? CepalThemeTokens.onLimeText
-              : CepalThemeTokens.onSurfaceLight,
-        ),
-      ),
-      backgroundColor: isSelected
-          ? CepalThemeTokens.lime
-          : CepalThemeTokens.surfaceSunkenLight,
-      shape: const StadiumBorder(),
-      onPressed: onTap,
     );
   }
 }

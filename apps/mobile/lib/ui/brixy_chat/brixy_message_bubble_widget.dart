@@ -4,8 +4,7 @@ import '../shell/cepal_vector_icons.dart';
 import '../theme/cepal_theme_tokens.dart';
 import 'brixy_action_card_widget.dart';
 
-/// Burbuja de conversación diferenciada (Usuario en Berry #902C4E a la derecha;
-/// Brixy IA en blanco a la izquierda con tarjetas de acción) fiel a Stitch (HU-06).
+/// Burbuja de conversación de Brixy IA con indicador animado cuando "Brixy está pensando...".
 class BrixyMessageBubbleWidget extends StatelessWidget {
   const BrixyMessageBubbleWidget({
     super.key,
@@ -42,6 +41,8 @@ class BrixyMessageBubbleWidget extends StatelessWidget {
       );
     }
 
+    final isThinking = message.text == 'Brixy está pensando...';
+
     return Align(
       alignment: Alignment.centerLeft,
       child: Container(
@@ -63,8 +64,8 @@ class BrixyMessageBubbleWidget extends StatelessWidget {
             const Row(
               children: [
                 CepalVectorIcon(
-                  iconKey: 'lucide_grape_vector',
-                  color: CepalThemeTokens.onLimeText,
+                  iconKey: 'lucide_bot_vector',
+                  color: CepalThemeTokens.berry,
                   size: 16.0,
                 ),
                 SizedBox(width: 6.0),
@@ -80,19 +81,46 @@ class BrixyMessageBubbleWidget extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 8.0),
-            Text(
-              message.text,
-              style: const TextStyle(
-                fontSize: 13.5,
-                color: CepalThemeTokens.onSurfaceLight,
+            if (isThinking)
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const SizedBox(
+                    width: 15.0,
+                    height: 15.0,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2.2,
+                      color: CepalThemeTokens.berry,
+                    ),
+                  ),
+                  const SizedBox(width: 10.0),
+                  Text(
+                    message.text,
+                    style: const TextStyle(
+                      fontSize: 13.5,
+                      fontStyle: FontStyle.italic,
+                      fontWeight: FontWeight.w600,
+                      color: CepalThemeTokens.onSurfaceSecondaryLight,
+                    ),
+                  ),
+                ],
+              )
+            else
+              Text(
+                message.text,
+                style: const TextStyle(
+                  fontSize: 13.5,
+                  color: CepalThemeTokens.onSurfaceLight,
+                ),
               ),
-            ),
             if (message.actionCards.isNotEmpty) ...[
               const SizedBox(height: 12.0),
-              ...message.actionCards.map((card) => Padding(
-                    padding: const EdgeInsets.only(bottom: 8.0),
-                    child: BrixyActionCardWidget(card: card),
-                  )),
+              ...message.actionCards.map(
+                (card) => Padding(
+                  padding: const EdgeInsets.only(bottom: 8.0),
+                  child: BrixyActionCardWidget(card: card),
+                ),
+              ),
             ],
           ],
         ),

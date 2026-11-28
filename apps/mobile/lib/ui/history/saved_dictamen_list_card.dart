@@ -1,10 +1,12 @@
+import 'dart:convert';
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import '../../domain/history/saved_dictamen_summary.dart';
 import '../shell/cepal_vector_icons.dart';
 import '../theme/cepal_theme_tokens.dart';
 
-/// Tarjeta de registro guardado en el historial local con botón `Ver Dictamen`
-/// fiel a `02-historial-local.html` de Stitch (HU-05).
+/// Tarjeta de registro guardado en el historial mostrando la miniatura real de la foto capturada
+/// y botón `Ver Dictamen` (HU-05).
 class SavedDictamenListCard extends StatelessWidget {
   const SavedDictamenListCard({
     super.key,
@@ -15,26 +17,38 @@ class SavedDictamenListCard extends StatelessWidget {
   final SavedDictamenSummary summary;
   final VoidCallback onViewDictamen;
 
+  Uint8List? _tryDecodeBase64Thumbnail(String path) {
+    if (!path.startsWith('data:image')) return null;
+    final idx = path.indexOf(',');
+    if (idx == -1 || idx + 1 >= path.length) return null;
+    try {
+      return base64Decode(path.substring(idx + 1));
+    } catch (_) {
+      return null;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final isHealthy = summary.riskLevel == 'sana';
     final isCritical = summary.riskLevel == 'critico';
+    final thumbBytes = _tryDecodeBase64Thumbnail(summary.thumbnailPath);
 
     final badgeBg = isHealthy
         ? CepalThemeTokens.lime
         : isCritical
-            ? CepalThemeTokens.errorBg
-            : CepalThemeTokens.warningBg;
+        ? CepalThemeTokens.errorBg
+        : CepalThemeTokens.warningBg;
     final badgeFg = isHealthy
         ? CepalThemeTokens.onLimeText
         : isCritical
-            ? CepalThemeTokens.errorText
-            : CepalThemeTokens.warningText;
+        ? CepalThemeTokens.errorText
+        : CepalThemeTokens.warningText;
     final badgeBorder = isHealthy
         ? CepalThemeTokens.limeHover
         : isCritical
-            ? CepalThemeTokens.errorBorder
-            : CepalThemeTokens.warningBorder;
+        ? CepalThemeTokens.errorBorder
+        : CepalThemeTokens.warningBorder;
 
     return Container(
       key: Key('history_card_${summary.dictamenId}'),
@@ -50,7 +64,7 @@ class SavedDictamenListCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Vista previa de la hoja (64x64 dp)
+              // Vista previa de la hoja (64x64 dp) con imagen real si fue tomada con cámara/galería
               Container(
                 width: 64.0,
                 height: 64.0,
@@ -61,12 +75,20 @@ class SavedDictamenListCard extends StatelessWidget {
                     color: CepalThemeTokens.outlineSubtleLight,
                   ),
                 ),
+                clipBehavior: Clip.hardEdge,
                 alignment: Alignment.center,
-                child: const CepalVectorIcon(
-                  iconKey: 'lucide_grape_vector',
-                  color: CepalThemeTokens.lime,
-                  size: 26.0,
-                ),
+                child: thumbBytes != null
+                    ? Image.memory(
+                        thumbBytes,
+                        width: 64.0,
+                        height: 64.0,
+                        fit: BoxFit.cover,
+                      )
+                    : const CepalVectorIcon(
+                        iconKey: 'lucide_grape_vector',
+                        color: CepalThemeTokens.lime,
+                        size: 26.0,
+                      ),
               ),
               const SizedBox(width: 14.0),
               Expanded(

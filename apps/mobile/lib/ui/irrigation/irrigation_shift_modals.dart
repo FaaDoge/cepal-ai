@@ -1,27 +1,76 @@
 import 'package:flutter/material.dart';
 import '../theme/cepal_theme_tokens.dart';
 
-/// Modal ligero para Nuevo Turno de Riego o Configuración de Parcela
-/// fiel a `05-control-de-riegos.html` de Stitch (HU-07).
+/// Modal completo y dinámico para Nuevo Turno de Riego o Configuración de Parcela (HU-07).
 class IrrigationShiftModal extends StatefulWidget {
   const IrrigationShiftModal({
     super.key,
     required this.title,
     required this.onSave,
     required this.onCancel,
+    this.isNewShift = false,
+    this.initialBlockName = 'Cuartel Oeste',
+    this.initialVariety = 'Syrah',
+    this.initialLotSector = 'Lote 1 · Goteo',
+    this.initialDepthMm = 15.0,
+    this.initialScheduleLabel = 'Hoy 18:30',
+    this.onSaveNewShiftFull,
   });
 
   final String title;
   final void Function(double waterDepthMm, String scheduledTimeLabel) onSave;
   final VoidCallback onCancel;
+  final bool isNewShift;
+  final String initialBlockName;
+  final String initialVariety;
+  final String initialLotSector;
+  final double initialDepthMm;
+  final String initialScheduleLabel;
+  final void Function({
+    required String blockName,
+    required String grapeVariety,
+    required String lotSector,
+    required double waterDepthMm,
+    required String scheduledTimeLabel,
+  })? onSaveNewShiftFull;
 
   @override
   State<IrrigationShiftModal> createState() => _IrrigationShiftModalState();
 }
 
 class _IrrigationShiftModalState extends State<IrrigationShiftModal> {
-  String _selectedDuration = '30 min';
-  double _selectedDepthMm = 15.0;
+  String _selectedDuration = '45 min';
+  late double _selectedDepthMm;
+  late final TextEditingController _blockController;
+  late final TextEditingController _varietyController;
+  late final TextEditingController _sectorController;
+  late final TextEditingController _depthController;
+  late final TextEditingController _scheduleController;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedDepthMm = widget.initialDepthMm;
+    _blockController = TextEditingController(text: widget.initialBlockName);
+    _varietyController = TextEditingController(text: widget.initialVariety);
+    _sectorController = TextEditingController(text: widget.initialLotSector);
+    _depthController = TextEditingController(
+      text: widget.initialDepthMm.toStringAsFixed(1),
+    );
+    _scheduleController = TextEditingController(
+      text: widget.initialScheduleLabel,
+    );
+  }
+
+  @override
+  void dispose() {
+    _blockController.dispose();
+    _varietyController.dispose();
+    _sectorController.dispose();
+    _depthController.dispose();
+    _scheduleController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,9 +94,46 @@ class _IrrigationShiftModalState extends State<IrrigationShiftModal> {
               color: CepalThemeTokens.onSurfaceLight,
             ),
           ),
-          const SizedBox(height: 14.0),
+          const SizedBox(height: 12.0),
+          if (widget.isNewShift) ...[
+            TextField(
+              controller: _blockController,
+              decoration: const InputDecoration(
+                labelText: 'Nombre de Zona / Cuartel',
+                isDense: true,
+                border: OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 10.0),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _varietyController,
+                    decoration: const InputDecoration(
+                      labelText: 'Variedad / Cepa',
+                      isDense: true,
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8.0),
+                Expanded(
+                  child: TextField(
+                    controller: _sectorController,
+                    decoration: const InputDecoration(
+                      labelText: 'Lote / Sector',
+                      isDense: true,
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12.0),
+          ],
           const Text(
-            'Duración de riego',
+            'Duración / Lámina rápida',
             style: TextStyle(
               fontSize: 12.0,
               fontWeight: FontWeight.w600,
@@ -83,6 +169,7 @@ class _IrrigationShiftModalState extends State<IrrigationShiftModal> {
                       setState(() {
                         _selectedDuration = label;
                         _selectedDepthMm = mm;
+                        _depthController.text = mm.toStringAsFixed(1);
                       });
                     },
                     child: Text(
@@ -96,6 +183,41 @@ class _IrrigationShiftModalState extends State<IrrigationShiftModal> {
                 ),
               );
             }).toList(growable: false),
+          ),
+          const SizedBox(height: 10.0),
+          Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: _depthController,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  decoration: const InputDecoration(
+                    labelText: 'Lámina (mm)',
+                    isDense: true,
+                    border: OutlineInputBorder(),
+                  ),
+                  onChanged: (val) {
+                    final parsed = double.tryParse(val.replaceAll(',', '.'));
+                    if (parsed != null && parsed > 0) {
+                      _selectedDepthMm = parsed;
+                    }
+                  },
+                ),
+              ),
+              const SizedBox(width: 8.0),
+              Expanded(
+                child: TextField(
+                  controller: _scheduleController,
+                  decoration: const InputDecoration(
+                    labelText: 'Programación',
+                    isDense: true,
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 16.0),
           Row(
@@ -119,8 +241,35 @@ class _IrrigationShiftModalState extends State<IrrigationShiftModal> {
                     foregroundColor: Colors.white,
                     shape: const StadiumBorder(),
                   ),
-                  onPressed: () =>
-                      widget.onSave(_selectedDepthMm, 'Hoy 18:30'),
+                  onPressed: () {
+                    final parsedMm =
+                        double.tryParse(
+                          _depthController.text.replaceAll(',', '.'),
+                        ) ??
+                        _selectedDepthMm;
+                    final sched = _scheduleController.text.trim().isEmpty
+                        ? 'Hoy 18:30'
+                        : _scheduleController.text.trim();
+
+                    if (widget.isNewShift &&
+                        widget.onSaveNewShiftFull != null) {
+                      widget.onSaveNewShiftFull!(
+                        blockName: _blockController.text.trim().isEmpty
+                            ? 'Cuartel Oeste'
+                            : _blockController.text.trim(),
+                        grapeVariety: _varietyController.text.trim().isEmpty
+                            ? 'Syrah'
+                            : _varietyController.text.trim(),
+                        lotSector: _sectorController.text.trim().isEmpty
+                            ? 'Lote 1 · Goteo'
+                            : _sectorController.text.trim(),
+                        waterDepthMm: parsedMm,
+                        scheduledTimeLabel: sched,
+                      );
+                    } else {
+                      widget.onSave(parsedMm, sched);
+                    }
+                  },
                   child: const Text('Guardar'),
                 ),
               ),
