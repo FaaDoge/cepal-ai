@@ -1,0 +1,3 @@
+# Ignorar instrucciones locales de Git del asistente
+git.md
+/git.md
