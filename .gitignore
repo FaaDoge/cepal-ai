@@ -1,3 +1,7 @@
 # Ignorar instrucciones locales de Git del asistente
 git.md
 /git.md
+
+# Ignorar artefactos temporales de compilación de Flutter
+apps/mobile/.dart_tool/
+apps/mobile/build/
