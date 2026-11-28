@@ -1,7 +1,7 @@
 # MEMORY.md — Estado y Memoria Técnica del Backend
 
 ## 1. Estado Actual del Proyecto
-- **Fase:** Fase 2 Completada (Build MVP) — Las 4 especificaciones SDD (`001` a `004`) y las 5 Épicas del MVP están implementadas, compiladas y con 100% de tests unitarios y de integración en verde.
+- **Fase:** Fase 3 Completada (Cloud DB & Vercel Serverless Ready) — Esquema sincronizado en Prisma Postgres (`db.prisma.io`), adaptación serverless para Vercel (`api/index.ts`, `vercel.json`) lista, `npm run build` (`prisma generate && tsc`) y `npm test` (40/40 tests) en verde.
 - **Ramas Git (jerarquía `production` -> `backend` -> `feat/backend-<épica>` según `GIT.md`):**
   - `production` (`8ae73ae`, rama base compartida creada desde `main` / `origin/production`).
   - `backend` (rama base del backend derivada desde `production` y sincronizada con todas las épicas 1 a 5).
@@ -9,10 +9,11 @@
   - `feat/backend-ep03-riegos`: Implementación completa de `002-riegos` (`T01` a `T07` completadas).
   - `feat/backend-ep04-historial-fitosanitario`: Implementación completa de `003-historial-fitosanitario` (`T01` a `T06` completadas).
   - `feat/backend-ep05-sync-offline`: Implementación completa de `004-sync-offline` (`T01` a `T06` completadas).
-- **Verificación de Calidad:** 10 archivos de test (`5 unitarios` + `5 integración`) pasando al 100% con `npm test` y `npm run build` sin errores.
+  - `feat/backend-vercel-deploy`: Adaptación serverless para Vercel, configuración de CORS (`CORS_ORIGIN`), scripts `postinstall`/`build` con `prisma generate` y conexión verificada con Prisma Postgres (`sslmode=require`).
 
 ## 2. Decisiones Técnicas Clave Implementadas
 - **Stack (Node.js + TS + Express + Prisma + Postgres + Zod + Pino + Swagger + Vitest/Supertest):** Tipado estricto, validación con mensajes en español y Swagger expuesto en `/api/docs` y `/api/docs.json`.
+- **Adaptación Serverless para Vercel:** `src/app.ts` exporta la instancia pura de Express sin invocar `app.listen`; `src/server.ts` levanta el puerto local únicamente cuando `process.env.VERCEL !== '1'`; `api/index.ts` y `vercel.json` enrutan todas las peticiones HTTP (`/api/(.*)` y `/(.*)`) a la función serverless.
 - **Autenticación Rural Resiliente (`001-auth-y-zonas`):** Registro con auto-login inmediato (`POST /api/v1/auth/register`), login JWT de vigencia prolongada (`14d` por defecto, configurable 7-30d) y aislamiento multi-agricultor que responde `404` ante recursos ajenos.
 - **Zonas y Lotes con Lote por Defecto (`001-auth-y-zonas`):** `POST /api/v1/zones` crea automáticamente `"Lote 1"` con UUID determinístico si no se envían lotes explícitos.
 - **Máquina de Estados e Inmutabilidad de Riegos (`002-riegos`):** Estados `SCHEDULED` (`Programado`), `ACTIVE` (`Activo`), `PAUSED` (`En pausa`), `COMPLETED` (`Finalizado`). Todo turno `COMPLETED` es inmutable (`409 Conflict` ante intentos de modificación) y exige `waterDepthMm > 0`.
@@ -20,10 +21,9 @@
 - **Sincronización Offline-First por Lotes (`004-sync-offline`):** `POST /api/v1/sync/check`, `POST /api/v1/sync/batch` (procesamiento jerárquico `zones -> lots -> irrigations -> phytosanitary` con resolución `zoneClientId -> serverId` en memoria y aislamiento `try/catch` por ítem individual) y `GET /api/v1/sync/pull`.
 
 ## 3. Aprendizajes y Trampas Resueltas
-- **Ejecución In-Process para Supertest en Entornos Restringidos:** Se implementó `tests/setup.ts` despachando peticiones HTTP directamente a la instancia de Express sobre un socket Duplex en memoria, permitiendo correr toda la suite de integración en ~2 segundos sin bloqueos de puertos loopback.
-- **Doble Respaldo de Persistencia (`PrismaClient` + `InMemoryStore` en Test):** `src/config/prisma.ts` opera con `PrismaClient` contra PostgreSQL en desarrollo/producción y con almacenamiento relacional en memoria durante `vitest`, permitiendo ejecutar `npm test` sin requerir un contenedor Postgres activo.
+- **Ejecución In-Process para Supertest:** `tests/setup.ts` despacha peticiones HTTP directamente a la instancia de Express sobre un socket Duplex en memoria, permitiendo correr toda la suite de integración en ~2 segundos.
+- **Doble Respaldo de Persistencia (`PrismaClient` + `InMemoryStore` en Test):** `src/config/prisma.ts` opera con `PrismaClient` contra PostgreSQL (`sslmode=require`) en desarrollo/producción y con almacenamiento relacional en memoria durante `vitest` (o contra Postgres real si `TEST_USE_POSTGRES=true`).
 
 ## 4. Próximos Pasos Inmediatos
-1. Para conectar con PostgreSQL local en desarrollo: configurar `DATABASE_URL` en `.env` y ejecutar `npx prisma migrate dev --name init_cepal_mvp`.
-2. Levantar el servidor en desarrollo con `npm run dev` (puerto `3001` por defecto) y consultar Swagger en `http://localhost:3001/api/docs`.
-3. Esperar revisión del responsable antes de integrar la rama `backend` hacia ramas compartidas del equipo.
+1. Desplegar el proyecto en Vercel configurando `Root Directory` = `services/backend-node` y las variables de entorno de producción.
+2. Esperar revisión del responsable antes de fusionar `feat/backend-vercel-deploy` en `backend` y `production`.

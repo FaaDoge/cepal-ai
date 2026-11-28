@@ -8,10 +8,18 @@ describe('Integración 001 - Autenticación y Seguridad (Épica 1)', () => {
     await resetDatabase();
   });
 
-  it('GET /api/v1/health responde estado 200 OK', async () => {
-    const res = await request(app).get('/api/v1/health');
-    expect(res.status).toBe(200);
-    expect(res.body.status).toBe('ok');
+  it('GET /api/health y GET /api/v1/health responden estado 200 OK y GET /api/docs.json expone OpenAPI', async () => {
+    const resV1 = await request(app).get('/api/v1/health');
+    expect(resV1.status).toBe(200);
+    expect(resV1.body.status).toBe('ok');
+
+    const resAlias = await request(app).get('/api/health');
+    expect(resAlias.status).toBe(200);
+    expect(resAlias.body.status).toBe('ok');
+
+    const docsRes = await request(app).get('/api/docs.json');
+    expect(docsRes.status).toBe(200);
+    expect(docsRes.body.openapi).toBe('3.0.3');
   });
 
   it('RF-01: registra un agricultor nuevo, normaliza su email y retorna token de sesión inmediatamente (auto-login)', async () => {

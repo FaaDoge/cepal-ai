@@ -14,6 +14,7 @@ const envSchema = z.object({
     .min(16)
     .default('cepal_mvp_rural_secret_key_change_in_production_2026'),
   JWT_EXPIRES_IN: z.string().default('14d'),
+  CORS_ORIGIN: z.string().default('*'),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info')
 });
 
