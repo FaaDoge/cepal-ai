@@ -1,0 +1,18 @@
+name: cepal_vid_mobile
+description: Aplicacion movil ligera Offline-First para diagnostico fitosanitario foliar de vid, asistente Brixy IA y control de riegos (Cepal VidSana).
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

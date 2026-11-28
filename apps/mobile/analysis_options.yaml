@@ -1,0 +1,6 @@
+analyzer:
+  errors:
+    todo: ignore
+    deprecated_member_use: ignore
+  exclude:
+    - build/**

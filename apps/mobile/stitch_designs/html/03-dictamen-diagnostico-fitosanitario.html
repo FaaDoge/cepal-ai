@@ -1,0 +1,301 @@
+﻿<!DOCTYPE html><html lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<meta content="mobile_stack" name="shell-type">
+<title>Cepal - VidSana Diagnóstico</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<!-- Mulish Font -->
+<link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&amp;display=swap" rel="stylesheet">
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+    @layer base {
+      html, body {
+        width: 100vw;
+        margin: 0;
+        padding: 0;
+        font-family: 'Mulish', sans-serif;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "berry": "#902C4E",
+            "berry-hover": "#7A2442",
+            "berry-active": "#631D36",
+            "berry-subtle": "#FBF2F5",
+            "lime": "#D4E990",
+            "lime-text": "#2F3B12",
+            "lime-subtle": "#F4FBE4",
+            "canvas": "#FAF7F5",
+            "surface-white": "#FFFFFF",
+            "surface-sunken": "#F3EEEB",
+            "outline-subtle": "#E7E0DC",
+            "on-surface": "#23191B",
+            "on-surface-secondary": "#5E544F",
+            "on-surface-tertiary": "#756A64",
+            "error-alert": "#B42318",
+            "error-bg": "#FDECEA",
+            "error-border": "#F4B4AE",
+            "success": "#1E7A4C",
+            "success-bg": "#E8F5EE"
+          },
+          fontFamily: {
+            sans: ["Mulish", "sans-serif"]
+          },
+          borderRadius: {
+            "card": "1.25rem",
+            "pill": "9999px"
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-sans flex flex-col min-h-screen">
+<!-- Top Navigation Header -->
+<header class="fixed top-0 inset-x-0 z-50 bg-canvas/90 backdrop-blur-xl pt-safe border-b border-outline-subtle/60 shadow-[0_1px_6px_rgba(35,25,27,0.03)]">
+<div class="h-16 px-4 flex items-center justify-between gap-3"><div class="flex items-center"><button aria-label="Volver" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-sunken active:scale-95 transition-all" onclick="history.back()" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-5 h-5"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button></div><div class="flex items-center justify-center gap-2"><div class="w-8 h-8 rounded-full bg-berry/10 flex items-center justify-center shrink-0 text-berry"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2v3m0 0a3 3 0 0 1 3-3c1.5 0 2.5 1 2 2.5"></path><circle cx="12" cy="8" fill="currentColor" fill-opacity="0.15" r="2.5"></circle><circle cx="8" cy="11" fill="currentColor" fill-opacity="0.15" r="2.5"></circle><circle cx="16" cy="11" fill="currentColor" fill-opacity="0.15" r="2.5"></circle><circle cx="10" cy="15" fill="currentColor" fill-opacity="0.15" r="2.5"></circle><circle cx="14" cy="15" fill="currentColor" fill-opacity="0.15" r="2.5"></circle><circle cx="12" cy="19" fill="currentColor" fill-opacity="0.2" r="2.2"></circle></svg></div><span class="font-bold text-[17px] text-berry tracking-tight">Cepal</span></div><div class="flex items-center gap-1.5"><button aria-label="Modo oscuro" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-secondary hover:bg-surface-sunken active:scale-95 transition-all" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="moon" class="lucide lucide-moon w-4 h-4"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button><div class="w-9 h-9 rounded-full bg-berry text-white flex items-center justify-center shadow-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user" class="lucide lucide-user w-4 h-4"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div></div></div>
+</header>
+<!-- Main Phytosanitary Content -->
+<main class="flex flex-col relative w-full px-4 pt-20 pb-safe bg-canvas flex-1">
+<div class="flex flex-col w-full gap-4 pb-8 max-w-md mx-auto">
+<!-- Leaf Photo Card with Diagnosis Overlay -->
+<div class="relative w-full rounded-card overflow-hidden shadow-sm bg-surface-white border border-outline-subtle/80">
+<img class="w-full h-64 object-cover" data-alt="Close-up macro photograph of a green grapevine leaf in natural vineyard sunlight showing early-stage pale yellow-green oily spots of downy mildew on the upper leaf surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_oRSlTWHB41_hZ1D8IemhwvUSYEaVfDhWjcU1y0c1Wu_W2cE-TU9sq5-_miYGTSl_ysUliumNmHVg0KaCIevTrzc5yia4rEHPJuwnV7bwyfJMVKlw0pI__IDbRfvc-xWWwXBPTevCW5aiy7JhXU_qbWmyAiaKY4WVJ3OT0-MPXH-yFK76vLzcQRpa54v9x5RBpsH7vOcYrJ3ZnrKh9sWqIQLMntQajZy5QR6Su0cI">
+<div class="absolute inset-0 bg-gradient-to-t from-berry/80 via-transparent to-black/30 pointer-events-none"></div>
+<!-- Diagnostic Targeting Reticle -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none opacity-80" fill="none" viewBox="0 0 360 256" xmlns="http://www.w3.org/2000/svg">
+<path d="M28 48V28H48" stroke="#D4E990" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M332 48V28H312" stroke="#D4E990" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M28 208V228H48" stroke="#D4E990" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M332 208V228H312" stroke="#D4E990" stroke-linecap="round" stroke-width="2.5"></path>
+<circle cx="188" cy="118" r="34" stroke="#F5CF8A" stroke-dasharray="4 4" stroke-width="1.8"></circle>
+<circle cx="188" cy="118" fill="#F5CF8A" r="4.5"></circle>
+</svg>
+<!-- Top Badges in Image -->
+<div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-bg/95 border border-error-border text-error-alert font-bold text-xs shadow-sm backdrop-blur-md">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="alert-triangle" class="lucide lucide-alert-triangle w-3.5 h-3.5"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+            Riesgo Alto
+          </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-white/95 backdrop-blur-md text-berry font-bold text-xs shadow-sm tabular-nums border border-white/60">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" class="lucide lucide-check-circle-2 w-3.5 h-3.5 text-success"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+            94% de confianza
+          </span>
+</div>
+<!-- Bottom Image Context -->
+<div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-2 text-white">
+<div class="flex items-center gap-1.5 text-xs font-semibold drop-shadow-sm">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" class="lucide lucide-map-pin w-3.5 h-3.5 text-lime"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+<span>Parcela Norte · Lote 4</span>
+</div>
+<span class="text-xs font-medium text-white/90 drop-shadow-sm tabular-nums">Hoy, 09:42</span>
+</div>
+</div>
+<!-- Phytosanitary Report Summary Card -->
+<div class="bg-surface-white rounded-card p-4 shadow-sm border border-outline-subtle flex flex-col gap-3.5">
+<div class="flex items-start justify-between gap-3">
+<div class="flex flex-col min-w-0">
+<span class="text-[11px] font-bold text-berry tracking-wider uppercase">Dictamen Fitosanitario</span>
+<h2 class="text-2xl font-bold text-on-surface tracking-tight mt-0.5">Mildiu de la Vid</h2>
+<p class="text-sm italic font-medium text-on-surface-secondary">Plasmopara viticola</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-error-bg border border-error-border flex items-center justify-center shrink-0 text-error-alert shadow-xs">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="biohazard" class="lucide lucide-biohazard w-6 h-6"><circle cx="12" cy="11.9" r="2"></circle><path d="M6.7 3.4c-.9 2.5 0 5.2 2.2 6.7C6.5 9 3.7 9.6 2 11.6"></path><path d="m8.9 10.1 1.4.8"></path><path d="M17.3 3.4c.9 2.5 0 5.2-2.2 6.7 2.4-1.2 5.2-.6 6.9 1.5"></path><path d="m15.1 10.1-1.4.8"></path><path d="M16.7 20.8c-2.6-.4-4.6-2.6-4.7-5.3-.2 2.6-2.1 4.8-4.7 5.2"></path><path d="M12 13.9v1.6"></path><path d="M13.5 5.4c-1-.2-2-.2-3 0"></path><path d="M17 16.4c.7-.7 1.2-1.6 1.5-2.5"></path><path d="M5.5 13.9c.3.9.8 1.8 1.5 2.5"></path></svg>
+</div>
+</div>
+<!-- Confidence & Severity Metrics -->
+<div class="grid grid-cols-2 gap-3 pt-1">
+<!-- Confidence -->
+<div class="bg-surface-sunken rounded-2xl p-3 flex items-center gap-3 border border-outline-subtle/50">
+<svg class="w-10 h-10 shrink-0 -rotate-90" viewBox="0 0 36 36">
+<circle cx="18" cy="18" fill="none" r="14" stroke="#E7E0DC" stroke-width="3.5"></circle>
+<circle cx="18" cy="18" fill="none" r="14" stroke="#902C4E" stroke-dasharray="88" stroke-dashoffset="5.28" stroke-linecap="round" stroke-width="3.5"></circle>
+</svg>
+<div class="flex flex-col min-w-0">
+<span class="text-lg font-bold text-on-surface tabular-nums leading-none">94%</span>
+<span class="text-xs font-medium text-on-surface-secondary truncate mt-1">Confianza IA</span>
+</div>
+</div>
+<!-- Severity Alert State -->
+<div class="bg-error-bg rounded-2xl p-3 flex items-center gap-3 border border-error-border">
+<div class="w-9 h-9 rounded-full bg-error-alert text-white flex items-center justify-center shrink-0 shadow-xs">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="alert-octagon" class="lucide lucide-alert-octagon w-5 h-5"><path d="M12 16h.01"></path><path d="M12 8v4"></path><path d="M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z"></path></svg>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-lg font-bold text-error-alert leading-none truncate">Crítica</span>
+<span class="text-xs font-semibold text-error-alert/80 truncate mt-1">Severidad</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Causal Agent & Observed Symptoms -->
+<section class="bg-surface-white rounded-card p-4 shadow-sm border border-outline-subtle flex flex-col gap-3.5">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-lime flex items-center justify-center shrink-0 text-lime-text">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="microscope" class="lucide lucide-microscope w-4 h-4"><path d="M6 18h8"></path><path d="M3 22h18"></path><path d="M14 22a7 7 0 1 0 0-14h-1"></path><path d="M9 14h2"></path><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"></path><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"></path></svg>
+</div>
+<h3 class="font-bold text-base text-on-surface">Agente Causal y Síntomas Observados</h3>
+</div>
+<div class="flex flex-col gap-2.5">
+<div class="bg-surface-sunken/80 rounded-2xl p-3 flex items-start gap-3 border border-outline-subtle/50">
+<div class="w-7 h-7 rounded-full bg-berry-subtle flex items-center justify-center shrink-0 text-berry mt-0.5 border border-berry/15">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sun-medium" class="lucide lucide-sun-medium w-4 h-4"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v1"></path><path d="M12 20v1"></path><path d="M3 12h1"></path><path d="M20 12h1"></path><path d="m18.364 5.636-.707.707"></path><path d="m6.343 17.657-.707.707"></path><path d="m5.636 5.636.707.707"></path><path d="m17.657 17.657.707.707"></path></svg>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-sm font-bold text-on-surface">Manchas aceitosas en el haz</span>
+<span class="text-xs text-on-surface-secondary mt-0.5 leading-relaxed">Lesiones translúcidas amarillo-verdosas delimitadas por las nervaduras foliares.</span>
+</div>
+</div>
+<div class="bg-surface-sunken/80 rounded-2xl p-3 flex items-start gap-3 border border-outline-subtle/50">
+<div class="w-7 h-7 rounded-full bg-berry-subtle flex items-center justify-center shrink-0 text-berry mt-0.5 border border-berry/15">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="droplets" class="lucide lucide-droplets w-4 h-4"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"></path><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"></path></svg>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-sm font-bold text-on-surface">Eflorescencia blanquecina en el envés</span>
+<span class="text-xs text-on-surface-secondary mt-0.5 leading-relaxed">Esporulación algodonosa activa bajo condiciones de alta humedad relativa.</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Agronomic Management Plan -->
+<section class="bg-surface-white rounded-card p-4 shadow-sm border border-outline-subtle flex flex-col gap-3.5">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-lime flex items-center justify-center shrink-0 text-lime-text">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sprout" class="lucide lucide-sprout w-4 h-4"><path d="M7 20h10"></path><path d="M10 20c5.5-2.5.8-6.4 3-10"></path><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"></path><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"></path></svg>
+</div>
+<h3 class="font-bold text-base text-on-surface">Plan de Manejo Agronómico</h3>
+</div>
+<!-- Lime pill badge with dark olive text -->
+<span class="text-xs font-bold text-lime-text bg-lime px-3 py-1 rounded-full shadow-xs">
+            2 acciones
+          </span>
+</div>
+<div class="flex flex-col gap-2.5">
+<!-- Task 1 -->
+<button class="w-full text-left bg-surface-sunken/80 hover:bg-surface-sunken active:scale-[0.99] rounded-2xl p-3.5 flex items-start gap-3 border border-outline-subtle/60 transition-all" onclick="toggleTask(this)" type="button">
+<span class="task-checkbox w-5 h-5 rounded-md border-2 border-berry flex items-center justify-center shrink-0 mt-0.5 text-white transition-colors">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-3.5 h-3.5 hidden task-check-icon"><path d="M20 6 9 17l-5-5"></path></svg>
+</span>
+<div class="flex flex-col min-w-0">
+<span class="text-sm font-bold text-on-surface task-title">Aplicación de fungicida cúprico</span>
+<span class="text-xs text-on-surface-secondary mt-0.5 leading-relaxed">Pulverización dirigida al envés foliar respetando dosis de etiqueta y plazo de seguridad.</span>
+</div>
+</button>
+<!-- Task 2 -->
+<button class="w-full text-left bg-surface-sunken/80 hover:bg-surface-sunken active:scale-[0.99] rounded-2xl p-3.5 flex items-start gap-3 border border-outline-subtle/60 transition-all" onclick="toggleTask(this)" type="button">
+<span class="task-checkbox w-5 h-5 rounded-md border-2 border-berry flex items-center justify-center shrink-0 mt-0.5 text-white transition-colors">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check w-3.5 h-3.5 hidden task-check-icon"><path d="M20 6 9 17l-5-5"></path></svg>
+</span>
+<div class="flex flex-col min-w-0">
+<span class="text-sm font-bold text-on-surface task-title">Mejora de ventilación en parral</span>
+<span class="text-xs text-on-surface-secondary mt-0.5 leading-relaxed">Deshoje selectivo en la zona de racimos para acelerar el secado del follaje.</span>
+</div>
+</button>
+</div>
+</section>
+<!-- Action Buttons (Strictly Rounded-Full / Pill) -->
+<div class="flex flex-col gap-2.5 pt-1">
+<!-- Primary Berry Pill Button -->
+<button class="w-full min-h-[50px] rounded-full bg-berry hover:bg-berry-hover active:bg-berry-active active:scale-[0.99] text-white font-bold text-sm px-6 py-3 flex items-center justify-center gap-2.5 shadow-md transition-all" onclick="consultBrixy()" type="button">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" class="lucide lucide-sparkles w-4 h-4"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg>
+<span>Consultar a Brixy IA</span>
+</button>
+<!-- Secondary Lime Pill Button -->
+<button class="w-full min-h-[48px] rounded-full bg-lime hover:bg-[#cbe37e] text-lime-text font-bold text-sm px-6 py-2.5 flex items-center justify-center gap-2 border border-lime-text/20 shadow-xs active:scale-[0.99] transition-all" id="save-report-btn" onclick="saveReport(this)" type="button">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bookmark" class="lucide lucide-bookmark w-4 h-4" id="save-report-icon"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg>
+<span id="save-report-text">Guardar Dictamen</span>
+</button>
+</div>
+<!-- Feedback Toast Notification -->
+<div class="hidden fixed bottom-6 left-4 right-4 z-50 bg-berry text-white rounded-full px-4 py-3 shadow-lg flex items-center justify-center gap-2 text-xs font-semibold max-w-sm mx-auto" id="cepal-toast">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle" class="lucide lucide-check-circle w-4 h-4 text-lime shrink-0"><path d="M21.801 10A10 10 0 1 1 17 3.335"></path><path d="m9 11 3 3L22 4"></path></svg>
+<span id="cepal-toast-msg">Dictamen guardado en historial local</span>
+</div>
+</div>
+</main>
+<script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    function toggleTask(btn) {
+      const checkbox = btn.querySelector('.task-checkbox');
+      const checkIcon = btn.querySelector('.task-check-icon');
+      const title = btn.querySelector('.task-title');
+      const isChecked = checkbox.classList.contains('bg-berry');
+
+      if (!isChecked) {
+        checkbox.classList.add('bg-berry');
+        checkIcon.classList.remove('hidden');
+        title.classList.add('line-through', 'text-on-surface-tertiary');
+      } else {
+        checkbox.classList.remove('bg-berry');
+        checkIcon.classList.add('hidden');
+        title.classList.remove('line-through', 'text-on-surface-tertiary');
+      }
+    }
+
+    function saveReport(btn) {
+      const text = document.getElementById('save-report-text');
+      const isSaved = btn.getAttribute('data-saved') === 'true';
+
+      if (!isSaved) {
+        btn.setAttribute('data-saved', 'true');
+        text.textContent = 'Dictamen Guardado';
+        btn.classList.remove('bg-lime', 'text-lime-text', 'hover:bg-[#cbe37e]');
+        btn.classList.add('bg-success-bg', 'text-success', 'border-success/30');
+        btn.innerHTML = '<i data-lucide="bookmark-check" class="w-4 h-4"></i><span id="save-report-text">Dictamen Guardado</span>';
+        lucide.createIcons();
+        showToast('Dictamen guardado en historial local');
+      } else {
+        btn.setAttribute('data-saved', 'false');
+        btn.classList.remove('bg-success-bg', 'text-success', 'border-success/30');
+        btn.classList.add('bg-lime', 'text-lime-text', 'hover:bg-[#cbe37e]');
+        btn.innerHTML = '<i data-lucide="bookmark" id="save-report-icon" class="w-4 h-4"></i><span id="save-report-text">Guardar Dictamen</span>';
+        lucide.createIcons();
+      }
+    }
+
+    function consultBrixy() {
+      showToast('Abriendo asistente Brixy IA con contexto de Mildiu...');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('cepal-toast');
+      const msg = document.getElementById('cepal-toast-msg');
+      msg.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window.cepalToastTimer);
+      window.cepalToastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+  </script>
+
+
+</body></html>
