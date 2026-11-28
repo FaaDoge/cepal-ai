@@ -95,16 +95,19 @@ class _SupportAndApiConfigWidgetState extends State<SupportAndApiConfigWidget> {
                     vertical: 10.0,
                   ),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
-                        'Clave de API / Asistente en línea',
-                        style: TextStyle(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w600,
-                          color: CepalThemeTokens.berry,
+                      const Expanded(
+                        child: Text(
+                          'Clave de API / Asistente en línea',
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 12.0,
+                            fontWeight: FontWeight.w600,
+                            color: CepalThemeTokens.berry,
+                          ),
                         ),
                       ),
+                      const SizedBox(width: 8.0),
                       Text(
                         widget.isApiExpanded ? 'Ocultar' : 'Configurar',
                         style: const TextStyle(

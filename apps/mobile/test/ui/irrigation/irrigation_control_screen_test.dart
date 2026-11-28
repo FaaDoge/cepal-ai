@@ -10,6 +10,9 @@ void main() {
   testWidgets(
     'SPEC-007 (HU-07): Control de Riegos muestra panel superior general, tarjetas por parcela (Activo, Programado, En pausa), alterna Iniciar/Pausar y registra Nuevo Turno',
     (WidgetTester tester) async {
+      await tester.binding.setSurfaceSize(const Size(430, 1400));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+
       final repo = MockIrrigationRepository();
       final controller = IrrigationControlController(
         repository: repo,

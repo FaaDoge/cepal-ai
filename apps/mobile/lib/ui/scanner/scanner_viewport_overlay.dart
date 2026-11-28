@@ -46,8 +46,10 @@ class ScannerViewportOverlay extends StatelessWidget {
             top: 14.0,
             left: 14.0,
             right: 14.0,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              spacing: 8.0,
+              runSpacing: 6.0,
               children: [
                 _ViewportStatusPill(
                   pillKey: const Key('scanner_visor_pill'),
@@ -142,12 +144,15 @@ class ScannerViewportOverlay extends StatelessWidget {
                       color: CepalThemeTokens.lime,
                     ),
                     const SizedBox(width: 6.0),
-                    Text(
-                      reminderBannerText,
-                      style: const TextStyle(
-                        fontSize: 12.0,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white,
+                    Flexible(
+                      child: Text(
+                        reminderBannerText,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ],

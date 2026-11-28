@@ -42,12 +42,15 @@ class DictamenHeaderImageCard extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8.0),
-            const Text(
-              'Informe de Dictamen',
-              style: TextStyle(
-                fontSize: 16.0,
-                fontWeight: FontWeight.w700,
-                color: CepalThemeTokens.onSurfaceLight,
+            const Expanded(
+              child: Text(
+                'Informe de Dictamen',
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 16.0,
+                  fontWeight: FontWeight.w700,
+                  color: CepalThemeTokens.onSurfaceLight,
+                ),
               ),
             ),
           ],
@@ -64,7 +67,6 @@ class DictamenHeaderImageCard extends StatelessWidget {
           ),
           child: Stack(
             children: [
-              // Representación visual ligera de la hoja analizada
               const Center(
                 child: CepalVectorIcon(
                   iconKey: 'lucide_grape_vector',
@@ -78,12 +80,14 @@ class DictamenHeaderImageCard extends StatelessWidget {
                 top: 12.0,
                 left: 12.0,
                 right: 12.0,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  spacing: 8.0,
+                  runSpacing: 6.0,
                   children: [
                     Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 12.0,
+                        horizontal: 10.0,
                         vertical: 5.0,
                       ),
                       decoration: BoxDecoration(
@@ -95,7 +99,7 @@ class DictamenHeaderImageCard extends StatelessWidget {
                         riskBadgeLabel,
                         key: const Key('dictamen_risk_badge'),
                         style: const TextStyle(
-                          fontSize: 12.0,
+                          fontSize: 11.5,
                           fontWeight: FontWeight.w700,
                           color: CepalThemeTokens.error,
                         ),
@@ -103,7 +107,7 @@ class DictamenHeaderImageCard extends StatelessWidget {
                     ),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 12.0,
+                        horizontal: 10.0,
                         vertical: 5.0,
                       ),
                       decoration: BoxDecoration(
@@ -114,7 +118,7 @@ class DictamenHeaderImageCard extends StatelessWidget {
                         confidenceBadge,
                         key: const Key('dictamen_confidence_badge'),
                         style: const TextStyle(
-                          fontSize: 12.0,
+                          fontSize: 11.5,
                           fontWeight: FontWeight.w700,
                           color: CepalThemeTokens.berry,
                         ),
@@ -130,22 +134,25 @@ class DictamenHeaderImageCard extends StatelessWidget {
                 left: 12.0,
                 right: 12.0,
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      locationBadge,
-                      key: const Key('dictamen_location_badge'),
-                      style: const TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white,
+                    Expanded(
+                      child: Text(
+                        locationBadge,
+                        key: const Key('dictamen_location_badge'),
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 12.0,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
+                    const SizedBox(width: 8.0),
                     Text(
                       dateTimeBadge,
                       key: const Key('dictamen_datetime_badge'),
                       style: const TextStyle(
-                        fontSize: 12.0,
+                        fontSize: 11.5,
                         fontWeight: FontWeight.w600,
                         color: Colors.white,
                       ),

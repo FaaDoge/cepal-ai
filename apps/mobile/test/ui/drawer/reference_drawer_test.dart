@@ -10,6 +10,9 @@ void main() {
   testWidgets(
     'SPEC-002 (HU-02): Panel lateral muestra Catálogo Cepal, Diagnóstico Offline, libera caché temporal sin borrar informes y muestra Guía y Soporte',
     (WidgetTester tester) async {
+      await tester.binding.setSurfaceSize(const Size(430, 1200));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+
       final repo = MockSystemReferenceRepository();
       final controller = ReferenceDrawerController(
         repository: repo,
@@ -19,9 +22,13 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: CepalReferenceDrawer(
-              controller: controller,
-              hoy: hoy,
+            body: SizedBox(
+              width: 390,
+              height: 1200,
+              child: CepalReferenceDrawer(
+                controller: controller,
+                hoy: hoy,
+              ),
             ),
           ),
         ),
@@ -57,6 +64,9 @@ void main() {
 
       // Liberar caché temporal a 0 MB sin borrar los 4 informes guardados (CA-02, CA-05)
       expect(controller.status.tempCacheSizeBytes, greaterThan(0));
+      await tester.ensureVisible(
+        find.byKey(const Key('drawer_clear_temp_cache_btn')),
+      );
       await tester.tap(find.byKey(const Key('drawer_clear_temp_cache_btn')));
       await tester.pump();
       expect(controller.status.tempCacheSizeBytes, 0);

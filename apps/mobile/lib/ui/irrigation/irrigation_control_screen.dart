@@ -91,16 +91,19 @@ class _IrrigationControlScreenState extends State<IrrigationControlScreen> {
               ],
               const SizedBox(height: 16.0),
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    'Zonas de los Parrales',
-                    style: TextStyle(
-                      fontSize: 16.0,
-                      fontWeight: FontWeight.w700,
-                      color: CepalThemeTokens.onSurfaceLight,
+                  const Expanded(
+                    child: Text(
+                      'Zonas de los Parrales',
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 16.0,
+                        fontWeight: FontWeight.w700,
+                        color: CepalThemeTokens.onSurfaceLight,
+                      ),
                     ),
                   ),
+                  const SizedBox(width: 8.0),
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 12.0,

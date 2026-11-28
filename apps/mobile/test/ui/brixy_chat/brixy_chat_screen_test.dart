@@ -10,6 +10,9 @@ void main() {
   testWidgets(
     'SPEC-006 (HU-06): Brixy IA muestra cabecera con disponibilidad y versión, burbujas con tarjetas de acción y responde a sugerencias rápidas (Dosis azufre Oídio, Riego en envero)',
     (WidgetTester tester) async {
+      await tester.binding.setSurfaceSize(const Size(430, 1400));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+
       final repo = MockBrixyChatRepository();
       final controller = BrixyChatController(
         repository: repo,

@@ -51,18 +51,21 @@ class IrrigationOverviewPanelWidget extends StatelessWidget {
                           '${overview.activeZonesCount}',
                           key: const Key('irrigation_active_zones_count'),
                           style: const TextStyle(
-                            fontSize: 30.0,
+                            fontSize: 28.0,
                             fontWeight: FontWeight.w800,
                             color: Colors.white,
                           ),
                         ),
                         const SizedBox(width: 8.0),
-                        Text(
-                          'de ${overview.totalZonesCount} zonas activas',
-                          style: const TextStyle(
-                            fontSize: 14.0,
-                            fontWeight: FontWeight.w500,
-                            color: Colors.white,
+                        Expanded(
+                          child: Text(
+                            'de ${overview.totalZonesCount} zonas activas',
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w500,
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                       ],

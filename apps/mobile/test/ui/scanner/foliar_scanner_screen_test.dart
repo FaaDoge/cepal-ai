@@ -10,6 +10,9 @@ void main() {
   testWidgets(
     'SPEC-003 (HU-03): Escáner Foliar muestra Visor Activo, Luz Óptima, recordatorio foliar, ajustes de cámara y redirige tras capturar',
     (WidgetTester tester) async {
+      await tester.binding.setSurfaceSize(const Size(430, 1100));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+
       String? redirectedDictamenId;
       final repo = MockFoliarScannerRepository();
       final controller = FoliarScannerController(
@@ -53,6 +56,7 @@ void main() {
       expect(controller.cameraParameters.zoomLevel, 1.5);
 
       // CA-03: Capturar foto y redirigir a Historial con el Dictamen generado
+      await tester.ensureVisible(find.byKey(const Key('scanner_shutter_btn')));
       await tester.tap(find.byKey(const Key('scanner_shutter_btn')));
       await tester.pump();
       expect(redirectedDictamenId, 'DIC-2026-0042');

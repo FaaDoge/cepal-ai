@@ -38,7 +38,7 @@ class OfflineDiagnosticsCardWidget extends StatelessWidget {
         ),
         const SizedBox(height: 8.0),
         Container(
-          padding: const EdgeInsets.all(16.0),
+          padding: const EdgeInsets.all(14.0),
           decoration: BoxDecoration(
             color: CepalThemeTokens.canvasLight,
             borderRadius: BorderRadius.circular(24.0),
@@ -47,18 +47,21 @@ class OfflineDiagnosticsCardWidget extends StatelessWidget {
           child: Column(
             children: [
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    'Modelo local foliar',
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      color: CepalThemeTokens.onSurfaceTertiaryLight,
+                  const Expanded(
+                    child: Text(
+                      'Modelo local foliar',
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12.0,
+                        color: CepalThemeTokens.onSurfaceTertiaryLight,
+                      ),
                     ),
                   ),
+                  const SizedBox(width: 8.0),
                   Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 12.0,
+                      horizontal: 10.0,
                       vertical: 4.0,
                     ),
                     decoration: BoxDecoration(
@@ -71,7 +74,7 @@ class OfflineDiagnosticsCardWidget extends StatelessWidget {
                       children: [
                         const CepalVectorIcon(
                           iconKey: 'check',
-                          size: 13.0,
+                          size: 12.0,
                           color: CepalThemeTokens.onLimeText,
                         ),
                         const SizedBox(width: 4.0),
@@ -79,7 +82,7 @@ class OfflineDiagnosticsCardWidget extends StatelessWidget {
                           foliarModelLabel,
                           key: const Key('drawer_foliar_model_badge'),
                           style: const TextStyle(
-                            fontSize: 12.0,
+                            fontSize: 11.5,
                             fontWeight: FontWeight.w700,
                             color: CepalThemeTokens.onLimeText,
                           ),
@@ -91,18 +94,21 @@ class OfflineDiagnosticsCardWidget extends StatelessWidget {
               ),
               const SizedBox(height: 10.0),
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    'Conexión Brixy IA',
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      color: CepalThemeTokens.onSurfaceTertiaryLight,
+                  const Expanded(
+                    child: Text(
+                      'Conexión Brixy IA',
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12.0,
+                        color: CepalThemeTokens.onSurfaceTertiaryLight,
+                      ),
                     ),
                   ),
+                  const SizedBox(width: 8.0),
                   Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 12.0,
+                      horizontal: 10.0,
                       vertical: 4.0,
                     ),
                     decoration: BoxDecoration(
@@ -114,7 +120,7 @@ class OfflineDiagnosticsCardWidget extends StatelessWidget {
                       brixyConnectionLabel,
                       key: const Key('drawer_brixy_connection_badge'),
                       style: const TextStyle(
-                        fontSize: 12.0,
+                        fontSize: 11.5,
                         fontWeight: FontWeight.w600,
                         color: CepalThemeTokens.warningText,
                       ),
@@ -124,15 +130,18 @@ class OfflineDiagnosticsCardWidget extends StatelessWidget {
               ),
               const SizedBox(height: 10.0),
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    'Informes guardados',
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      color: CepalThemeTokens.onSurfaceTertiaryLight,
+                  const Expanded(
+                    child: Text(
+                      'Informes guardados',
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12.0,
+                        color: CepalThemeTokens.onSurfaceTertiaryLight,
+                      ),
                     ),
                   ),
+                  const SizedBox(width: 8.0),
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 10.0,
@@ -149,7 +158,7 @@ class OfflineDiagnosticsCardWidget extends StatelessWidget {
                       savedReportsLabel,
                       key: const Key('drawer_saved_reports_count'),
                       style: const TextStyle(
-                        fontSize: 12.0,
+                        fontSize: 11.5,
                         fontWeight: FontWeight.w700,
                         color: CepalThemeTokens.onSurfaceLight,
                       ),
@@ -173,7 +182,7 @@ class OfflineDiagnosticsCardWidget extends StatelessWidget {
                   child: Text(
                     canClearCache ? 'Liberar caché temporal' : 'Caché liberada',
                     style: const TextStyle(
-                      fontSize: 12.5,
+                      fontSize: 12.0,
                       fontWeight: FontWeight.w700,
                     ),
                   ),

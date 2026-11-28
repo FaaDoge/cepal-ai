@@ -11,6 +11,9 @@ void main() {
   testWidgets(
     'SPEC-004 (HU-04): Informe de Dictamen muestra datos clínicos, alterna checklist de Plan de Manejo, guarda localmente y consulta a Brixy IA',
     (WidgetTester tester) async {
+      await tester.binding.setSurfaceSize(const Size(600, 1800));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+
       BrixyConsultationContext? receivedContext;
       final repo = MockLocalDictamenRepository();
       final controller = DictamenReportController(
@@ -44,9 +47,6 @@ void main() {
         controller.activeReport.agronomicManagementPlan.first.isCompleted,
         isFalse,
       );
-      await tester.ensureVisible(
-        find.byKey(const Key('dictamen_plan_step_STEP-01')),
-      );
       await tester.tap(find.byKey(const Key('dictamen_plan_step_STEP-01')));
       await tester.pump();
       expect(
@@ -55,18 +55,12 @@ void main() {
       );
 
       // CA-04: Consultar a Brixy IA traslada el contexto del dictamen
-      await tester.ensureVisible(
-        find.byKey(const Key('dictamen_consult_brixy_btn')),
-      );
       await tester.tap(find.byKey(const Key('dictamen_consult_brixy_btn')));
       await tester.pump();
       expect(receivedContext, isNotNull);
       expect(receivedContext!.pathogenCommonName, 'Mildiu de la Vid');
 
       // CA-04: Guardar Dictamen en almacenamiento local
-      await tester.ensureVisible(
-        find.byKey(const Key('dictamen_save_local_btn')),
-      );
       await tester.tap(find.byKey(const Key('dictamen_save_local_btn')));
       await tester.pump();
       expect(find.text('Dictamen guardado en historial local'), findsOneWidget);

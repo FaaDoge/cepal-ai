@@ -46,35 +46,33 @@ class CepalReferenceDrawer extends StatelessWidget {
                     ),
                   ),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
-                        children: [
-                          Container(
-                            width: 30.0,
-                            height: 30.0,
-                            decoration: const BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: CepalThemeTokens.berry,
-                            ),
-                            alignment: Alignment.center,
-                            child: const CepalVectorIcon(
-                              iconKey: 'lucide_grape_vector',
-                              color: Colors.white,
-                              size: 16.0,
-                            ),
+                      Container(
+                        width: 30.0,
+                        height: 30.0,
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: CepalThemeTokens.berry,
+                        ),
+                        alignment: Alignment.center,
+                        child: const CepalVectorIcon(
+                          iconKey: 'lucide_grape_vector',
+                          color: Colors.white,
+                          size: 16.0,
+                        ),
+                      ),
+                      const SizedBox(width: 10.0),
+                      const Expanded(
+                        child: Text(
+                          'Catálogo Cepal',
+                          key: Key('drawer_header_title'),
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 16.0,
+                            fontWeight: FontWeight.w700,
+                            color: CepalThemeTokens.berry,
                           ),
-                          const SizedBox(width: 10.0),
-                          const Text(
-                            'Catálogo Cepal',
-                            key: Key('drawer_header_title'),
-                            style: TextStyle(
-                              fontSize: 16.0,
-                              fontWeight: FontWeight.w700,
-                              color: CepalThemeTokens.berry,
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
                       SizedBox(
                         width: 48.0,

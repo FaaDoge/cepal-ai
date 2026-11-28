@@ -29,19 +29,22 @@ class VerifiableManagementPlanList extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                'Plan de Manejo Agronómico',
-                style: TextStyle(
-                  fontSize: 15.5,
-                  fontWeight: FontWeight.w700,
-                  color: CepalThemeTokens.onSurfaceLight,
+              const Expanded(
+                child: Text(
+                  'Plan de Manejo Agronómico',
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 15.0,
+                    fontWeight: FontWeight.w700,
+                    color: CepalThemeTokens.onSurfaceLight,
+                  ),
                 ),
               ),
+              const SizedBox(width: 8.0),
               Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 12.0,
+                  horizontal: 10.0,
                   vertical: 4.0,
                 ),
                 decoration: const BoxDecoration(
@@ -51,7 +54,7 @@ class VerifiableManagementPlanList extends StatelessWidget {
                 child: Text(
                   actionsCountBadge,
                   style: const TextStyle(
-                    fontSize: 12.0,
+                    fontSize: 11.5,
                     fontWeight: FontWeight.w700,
                     color: CepalThemeTokens.onLimeText,
                   ),

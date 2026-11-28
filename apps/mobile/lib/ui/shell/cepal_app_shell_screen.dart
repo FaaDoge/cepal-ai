@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../controllers/shell/app_shell_controller.dart';
-import '../../domain/shell/cepal_main_tab.dart';
 import '../theme/cepal_theme_tokens.dart';
 import 'cepal_bottom_nav_bar.dart';
 import 'cepal_top_app_bar.dart';
