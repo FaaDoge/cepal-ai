@@ -2,8 +2,9 @@
 
 ## 1. Estado Actual del Proyecto
 - **Fase:** Fase 2 Completada (Build MVP) — Las 4 especificaciones SDD (`001` a `004`) y las 5 Épicas del MVP están implementadas, compiladas y con 100% de tests unitarios y de integración en verde.
-- **Ramas Git (derivadas de `backend` según `GIT.md`):**
-  - `backend` (rama base del backend sincronizada con todas las épicas).
+- **Ramas Git (jerarquía `production` -> `backend` -> `feat/backend-<épica>` según `GIT.md`):**
+  - `production` (`8ae73ae`, rama base compartida creada desde `main` / `origin/production`).
+  - `backend` (rama base del backend derivada desde `production` y sincronizada con todas las épicas 1 a 5).
   - `feat/backend-ep01-auth-zonas`: Implementación completa de `001-auth-y-zonas` (`T01` a `T08` completadas).
   - `feat/backend-ep03-riegos`: Implementación completa de `002-riegos` (`T01` a `T07` completadas).
   - `feat/backend-ep04-historial-fitosanitario`: Implementación completa de `003-historial-fitosanitario` (`T01` a `T06` completadas).
