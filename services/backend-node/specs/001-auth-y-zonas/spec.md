@@ -1,6 +1,6 @@
 # Especificación 001-auth-y-zonas — Autenticación, Seguridad y Gestión de Zonas de Cultivo
 
-- **Estado:** borrador
+- **Estado:** implementado
 - **Fecha:** 2026-11-28
 - **Cobertura:** Épica 1 (PB-01, PB-02, PB-03, PB-05) y Épica 2 (PB-06, PB-07, PB-10)
 
