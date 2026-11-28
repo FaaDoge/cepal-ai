@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Documento de Respaldo Técnico — CEPAL VidSana</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 1.6cm 1.4cm 1.8cm 1.4cm;
+      @bottom-right {
+        content: counter(page);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 9pt;
+        color: #7A7672;
+      }
+      @bottom-left {
+        content: "CEPAL VidSana • Documento de Respaldo Técnico";
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 8pt;
+        color: #7A7672;
+      }
+    }
+    
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.45;
+      color: #1F1A18;
+      background: #FFFFFF;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1, h2, h3, h4 {
+      color: #902C4E;
+      margin-top: 0;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 20pt;
+      line-height: 1.15;
+      border-bottom: 3px solid #D4E990;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 13pt;
+      border-bottom: 1.5px solid #E5E2DC;
+      padding-bottom: 4px;
+      margin-top: 14px;
+      margin-bottom: 8px;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 10.5pt;
+      color: #631D36;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 7px 0;
+      text-align: justify;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      vertical-align: middle;
+    }
+
+    .badge-berry { background-color: #902C4E; color: #FFFFFF; }
+    .badge-lime { background-color: #D4E990; color: #2B3A0E; }
+    .badge-success { background-color: #D1E7DD; color: #0F5132; }
+    .badge-warning { background-color: #FFF3CD; color: #664D03; }
+    .badge-info { background-color: #CFF4FC; color: #055160; }
+
+    .header-box {
+      background: linear-gradient(135deg, #902C4E 0%, #631D36 100%);
+      color: #FFFFFF;
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .header-box h1 {
+      color: #FFFFFF;
+      border-bottom: 2px solid #D4E990;
+      font-size: 18pt;
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+    }
+
+    .header-meta {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 8.5pt;
+    }
+
+    .header-meta-item strong {
+      display: block;
+      color: #D4E990;
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card {
+      background: #F9F8F6;
+      border: 1px solid #E5E2DC;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      page-break-inside: avoid;
+    }
+
+    .card-berry-border {
+      border-left: 4px solid #902C4E;
+    }
+
+    .card-lime-border {
+      border-left: 4px solid #789025;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      margin-bottom: 10px;
+      font-size: 8.5pt;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid #E5E2DC;
+      padding: 5px 8px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #F1EFEA;
+      color: #902C4E;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #FAFAFA;
+    }
+
+    code {
+      font-family: Consolas, 'Courier New', Courier, monospace;
+      font-size: 8pt;
+      background-color: #EFECE6;
+      color: #631D36;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    ul, ol {
+      margin: 0 0 8px 18px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 3px;
+    }
+
+    .metric-value {
+      font-size: 15pt;
+      font-weight: 800;
+      color: #902C4E;
+      line-height: 1;
+    }
+
+    .metric-sub {
+      font-size: 7.5pt;
+      color: #5A5D58;
+      margin-top: 2px;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO PRINCIPAL -->
+  <div class="header-box">
+    <h1>CEPAL VidSana • Respaldo de Integración y Desarrollo</h1>
+    <p style="margin: 0; color: #F5EAEF; font-size: 9.5pt;">
+      Documento Oficial de Respaldo Técnico y Ejecutivo — Arquitectura End-to-End, Integración Hardware Mobile, Motor IA Cloud Run y Backend PostgreSQL.
+    </p>
+    <div class="header-meta">
+      <div class="header-meta-item">
+        <strong>Proyecto</strong>
+        CEPAL VidSana Viticultura
+      </div>
+      <div class="header-meta-item">
+        <strong>Estado en Nube</strong>
+        Producción Activa (24/7)
+      </div>
+      <div class="header-meta-item">
+        <strong>Versión Git</strong>
+        Rama <code>fix/mobile-integracion-completa</code>
+      </div>
+      <div class="header-meta-item">
+        <strong>Fecha de Emisión</strong>
+        28 de Noviembre, 2026
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 1: RESUMEN EJECUTIVO -->
+  <h2>1. Resumen Ejecutivo de la Solución</h2>
+  <p>
+    El sistema <strong>CEPAL VidSana</strong> es una plataforma tecnológica integral diseñada para optimizar la productividad y salud fitosanitaria en viñedos del Valle Central de Tarija (Bolivia), resolviendo la brecha de conectividad rural mediante arquitectura <em>Offline-First</em>, computación en el borde y telemetría multimodal con Inteligencia Artificial.
+  </p>
+
+  <div class="grid-4" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px;">
+    <div class="card card-berry-border" style="text-align: center; padding: 8px;">
+      <div class="metric-value">40 / 40</div>
+      <div class="metric-sub">Tests Backend (100% OK)</div>
+    </div>
+    <div class="card card-lime-border" style="text-align: center; padding: 8px;">
+      <div class="metric-value">7 / 7</div>
+      <div class="metric-sub">Tests Móvil Flutter (100% OK)</div>
+    </div>
+    <div class="card card-berry-border" style="text-align: center; padding: 8px;">
+      <div class="metric-value">&lt; 1.4s</div>
+      <div class="metric-sub">Inferencia IA en Nube</div>
+    </div>
+    <div class="card card-lime-border" style="text-align: center; padding: 8px;">
+      <div class="metric-value">0 errores</div>
+      <div class="metric-sub">Análisis Estático Strict</div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 2: ARQUITECTURA END-TO-END -->
+  <h2>2. Arquitectura de Sistemas y Servicios Integrados</h2>
+  <p>
+    La solución articula tres componentes de alta disponibilidad interconectados mediante protocolos seguros y contratos JSON estructurados:
+  </p>
+
+  <div class="card card-berry-border">
+    <h3 style="margin-top: 0;">Diagrama Lógico de Flujo e Integración</h3>
+    <ul>
+      <li><strong>App Móvil (Flutter / Android Camera2):</strong> Captura en tiempo real a proporción natural 9:16 vertical, zoom digital continuo (1.0x - 2.0x), antorcha, selector de galería local y almacenamiento reactivo.</li>
+      <li><strong>Motor IA Multimodal (Google Cloud Run + Vertex AI):</strong> Microservicio en Python 3.12 con FastAPI operando en <code>https://cepal-ai-engine-643488404993.us-central1.run.app</code>. Ejecuta compuertas matemáticas en memoria (Varianza Laplaciana e Índice Botánico ExG) e inferencia con <strong>Gemini 2.5 Flash</strong>.</li>
+      <li><strong>Backend Central (Node.js + Prisma ORM + PostgreSQL):</strong> API RESTful en Express y TypeScript conectada a base de datos PostgreSQL en la nube (<code>db.prisma.io:5432</code>), garantizando autenticación JWT multi-tenant, persistencia de zonas/lotes, turnos de riego y sincronización bidireccional idempotente.</li>
+      <li><strong>Canal Omnicanal WhatsApp (Meta Cloud API):</strong> Webhook activo en <code>/webhook/whatsapp</code> para viticultores en campo, con entrega de recetas segmentadas para mochila de 20 litros.</li>
+    </ul>
+  </div>
+
+  <!-- SECCIÓN 3: BACKEND NODE.JS -->
+  <h2>3. Backend Node.js y Base de Datos PostgreSQL</h2>
+  <p>
+    El backend corporativo (<code>services/backend-node</code>) implementa la arquitectura limpia basada en especificaciones SDD (Spec-Driven Development) cubriendo las 4 especificaciones técnicas clave:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Módulo / Spec</th>
+        <th style="width: 45%;">Funcionalidad y Endpoints</th>
+        <th style="width: 30%;">Garantía de Calidad</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>001: Autenticación y Zonas</strong></td>
+        <td>Registro/Login JWT (Argon2/Bcrypt), multi-tenant por agricultor, CRUD de Cuarteles y Lotes (<code>/api/v1/auth/*</code>, <code>/api/v1/zones/*</code>).</td>
+        <td><span class="badge badge-success">Aprobado</span> Idempotencia y Zod Schema Validation.</td>
+      </tr>
+      <tr>
+        <td><strong>002: Riegos Tecnificados</strong></td>
+        <td>Control de turnos, cálculo de lámina neta (mm), programación y estados Activo/Pausado (<code>/api/v1/irrigations/*</code>).</td>
+        <td><span class="badge badge-success">Aprobado</span> Persistencia ACID en PostgreSQL.</td>
+      </tr>
+      <tr>
+        <td><strong>003: Historial Fitosanitario</strong></td>
+        <td>Registro clínico de enfermedades foliares, severidad, porcentaje de daño y plan agronómico (<code>/api/v1/phytosanitary/*</code>).</td>
+        <td><span class="badge badge-success">Aprobado</span> Índices optimizados por lote y fecha.</td>
+      </tr>
+      <tr>
+        <td><strong>004: Sync Offline-First</strong></td>
+        <td>Recepción de lotes offline, resolución jerárquica padre-hijo por <code>clientId</code> y pull incremental (<code>/api/v1/sync/*</code>).</td>
+        <td><span class="badge badge-success">Aprobado</span> Idempotencia garantizada (PB-30 a PB-36).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <!-- SECCIÓN 4: MOTOR IA Y CLOUD RUN -->
+  <h2>4. Motor de Inteligencia Artificial (Google Cloud Run & Vertex AI)</h2>
+  <p>
+    El motor de visión computacional y diagnóstico agronómico (<code>services/ai-engine</code>) procesa las muestras foliares directamente en memoria RAM (evitando almacenamiento intermedio en disco para máxima privacidad y rendimiento):
+  </p>
+
+  <div class="grid-2">
+    <div class="card card-lime-border">
+      <h3>Compuertas Matemáticas de Control</h3>
+      <ul>
+        <li><strong>Compuerta Óptica (Laplaciano):</strong> Valida que la nitidez del fotograma supere el umbral matemático (&ge; 100.0), descartando fotos movidas en menos de 40 ms.</li>
+        <li><strong>Compuerta Botánica (Índice ExG):</strong> Computa el índice espectral foliar (<code>2G - R - B &ge; 12.0</code>) para asegurar que el usuario esté apuntando efectivamente a hojas de vid.</li>
+        <li><strong>Segmentación de Daño:</strong> Mide el porcentaje exacto de superficie necrótica y clorótica en píxeles.</li>
+      </ul>
+    </div>
+    <div class="card card-berry-border">
+      <h3>Contexto Clínico Agrícola de Tarija</h3>
+      <ul>
+        <li><strong>Modelo Multimodal:</strong> Gemini 2.5 Flash con temperatura 0.2 para respuestas consistentes y determinísticas.</li>
+        <li><strong>Prescripción para Mochila de 20 Litros:</strong> Calibración exacta de fungicidas (Ridomil Gold, Kumulus DF, Cupravit, Acrobat MZ).</li>
+        <li><strong>Disponibilidad Comercial Real:</strong> Recomendación geolocalizada de insumos en el Mercado Campesino (Av. Panamericana) y tiendas de Uriondo.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 5: APP MÓVIL Y HARDWARE NATIVO -->
+  <h2>5. Aplicación Móvil Android (Flutter Native Camera2)</h2>
+  <p>
+    La aplicación móvil (<code>apps/mobile</code>) fue probada, compilada e instalada en hardware real (Smartphone Samsung conectado vía depuración USB <code>adb</code>):
+  </p>
+
+  <div class="card card-berry-border">
+    <h3>Mejoras Clave y Correcciones Aplicadas en la Aplicación</h3>
+    <ol>
+      <li><strong>Visor de Cámara Nativo Sin Deformación:</strong> Implementación en Kotlin con <code>Camera2</code> y <code>SurfaceTextureEntry</code> a pantalla completa (proporción vertical 9:16 nativa sin compresión angular).</li>
+      <li><strong>Selector Universal de Galería:</strong> Botón izquierdo dedicado para cargar cualquier fotografía foliar directamente desde el almacenamiento del dispositivo.</li>
+      <li><strong>Optimización Drástica de Velocidad de Escaneo:</strong> Reducción del tamaño de transferencia en un 65% (512px a 78% JPEG), reutilización de sockets TLS Keep-Alive y sincronización en segundo plano con la base de datos (eliminando bloqueos de interfaz).</li>
+      <li><strong>Eliminación de Maquetas y Plantillas Estáticas:</strong>
+        <ul>
+          <li><strong>Historial:</strong> Se removieron los 4 informes de muestra; el sistema inicia limpio y muestra exclusivamente las evaluaciones reales guardadas por el agricultor.</li>
+          <li><strong>Riegos:</strong> Se eliminaron los 3 cuarteles de prueba; se habilitó el formulario dinámico para crear y alternar sectores reales sincronizados con PostgreSQL.</li>
+          <li><strong>Ajustes y Drawer:</strong> Se removió la sección fija de cuarteles de cámara y el catálogo estático de enfermedades del panel lateral.</li>
+        </ul>
+      </li>
+      <li><strong>Copywriting Agrícola Empático:</strong> Transformación de tecnicismos complejos (Gemini Flash, Cloud Run, PostgreSQL, Varianza Laplaciana) a un lenguaje claro y accesible para agricultores y técnicos de campo (<em>"Revisando tu hoja de vid"</em>, <em>"Receta para mochila de 20 litros"</em>, <em>"Calidad de la foto"</em>).</li>
+      <li><strong>Corrección Visual de Interfaz:</strong> Ocultación del botón de alternancia de tema con contraste defectuoso y resolución del desborde de 62 píxeles en la tarjeta resumen del historial.</li>
+    </ol>
+  </div>
+
+  <!-- SECCIÓN 6: CANAL WHATSAPP OFFLINE-TO-ONLINE -->
+  <h2>6. Asistente Conversacional Omnicanal (Brixy IA & WhatsApp)</h2>
+  <p>
+    Brixy IA ofrece soporte continuo tanto dentro de la aplicación móvil como mediante el canal oficial de mensajería:
+  </p>
+  <ul>
+    <li><strong>Dentro de la App:</strong> Inicia con saludo personalizado y estado <em>"Brixy está pensando..."</em> con indicador de actividad animado durante la consulta en línea.</li>
+    <li><strong>Canal WhatsApp (Cloud Run Webhook):</strong> Diseñado para trabajo rural sin señal. El agricultor envía la foto cuando está en campo desconectado; al recuperar cobertura en el camino o pueblo, el mensaje llega al webhook y la IA devuelve el dictamen desglosado en 3 mensajes claros (Diagnóstico, Tratamiento para 20L y Dónde comprar en Tarija).</li>
+  </ul>
+
+  <!-- SECCIÓN 7: CONTROL DE VERSIONES Y DESPLIEGUE -->
+  <h2>7. Registro de Versionamiento Git y Control de Calidad</h2>
+  <table style="margin-bottom: 6px;">
+    <thead>
+      <tr>
+        <th>Elemento</th>
+        <th>Detalle / Identificador</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Rama de Corrección</strong></td>
+        <td><code>fix/mobile-integracion-completa</code></td>
+        <td><span class="badge badge-success">Pushed a GitHub</span></td>
+      </tr>
+      <tr>
+        <td><strong>Commit SHA</strong></td>
+        <td><code>f350fd6</code> (70 archivos modificados / 3,270 inserciones)</td>
+        <td><span class="badge badge-berry">Verificado</span></td>
+      </tr>
+      <tr>
+        <td><strong>Pruebas Backend</strong></td>
+        <td>10 archivos de test, 40 tests unitarios y de integración</td>
+        <td><span class="badge badge-lime">100% Pasando</span></td>
+      </tr>
+      <tr>
+        <td><strong>Pruebas Móvil</strong></td>
+        <td>7 tests de widget e integración de interfaz</td>
+        <td><span class="badge badge-lime">100% Pasando</span></td>
+      </tr>
+      <tr>
+        <td><strong>Hardware de Validación</strong></td>
+        <td>Dispositivo Samsung (ID <code>R5CW11YKTDX</code>) vía USB Debugging</td>
+        <td><span class="badge badge-info">APK Instalado</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECCIÓN 8: FIRMA Y CONFORMIDAD -->
+  <div style="margin-top: 18px; border-top: 1.5px solid #E5E2DC; padding-top: 10px; font-size: 8.5pt; color: #5A5D58;">
+    <div style="display: flex; justify-content: space-between;">
+      <div>
+        <strong>Desarrollado y Verificado para:</strong> Competencia Vitivinícola Tarija / CEPAL<br>
+        <strong>Entorno:</strong> Producción Google Cloud Run & Prisma Postgres
+      </div>
+      <div style="text-align: right;">
+        <strong>Certificación Técnica:</strong> Aprobado sin errores de compilación ni advertencias de linting.<br>
+        <strong>Documento de Respaldo Generado:</strong> Noviembre 2026
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
