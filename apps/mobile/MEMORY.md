@@ -2,27 +2,25 @@
 Memoria del proyecto entre sesiones. Máximo ~50 líneas: resume o elimina lo que ya no aporte.
 
 ## Estado actual
-- Configuración base en `apps/mobile/`: `AGENTS.md`, `design.md`, `docs/constitution.md` y protocolo de Git en `cepal-ai/git.md`.
-- **Diseños de Stitch descargados en `apps/mobile/stitch_designs/` (Proyecto `15738493985975130999` — *Cepal Viticulture Health Monitor*):**
-  - `design.md`, carpeta `html/` (5 pantallas HTML) y carpeta `screenshots/` (5 capturas `.jpg`: Escáner Foliar, Historial Local, Dictamen y Diagnóstico Fitosanitario, Brixy IA y Control de Riegos).
-- **Ciclo documental SDD completo (`spec.md` + `plan.md` + `tasks.md`) en cada carpeta de `apps/mobile/specs/` (0 código de producción escrito aún):**
-  1. `spec-001-cabecera-navegacion-modo-oscuro/` (`spec.md`, `plan.md`, `tasks.md` — HU-01: Cabecera, Modo Oscuro/Claro y 4 pestañas).
-  2. `spec-002-panel-lateral-referencia-soporte/` (`spec.md`, `plan.md`, `tasks.md` — HU-02: Drawer con catálogo, estado local, liberar caché temporal, guía 3 pasos y API/soporte).
-  3. `spec-003-escaner-foliar-camara-validacion/` (`spec.md`, `plan.md`, `tasks.md` — HU-03: Visor foliar, luz óptima, galería, obturador, ajustes flash/zoom y compresión 800x800).
-  4. `spec-004-informe-dictamen-flujo-guardado/` (`spec.md`, `plan.md`, `tasks.md` — HU-04: Informe de Dictamen en Historial, severidad, plan de manejo verificable, guardar local o consultar a Brixy).
-  5. `spec-005-historial-local-resumen-filtrado/` (`spec.md`, `plan.md`, `tasks.md` — HU-05: Resumen sanitario Sana/Alerta/Crítico, buscador y 5 chips de filtro).
-  6. `spec-006-chat-agronomico-brixy-offline/` (`spec.md`, `plan.md`, `tasks.md` — HU-06: Chat con Brixy IA, tarjetas de acción agronómica, sugerencias rápidas y modo offline).
-  7. `spec-007-control-turnos-riego-parcelas/` (`spec.md`, `plan.md`, `tasks.md` — HU-07: Panel hídrico general, tarjetas por cuartel/lote y controles Iniciar/Pausar/Configurar/Nuevo Turno).
+- Configuración base en `apps/mobile/`: `AGENTS.md`, `design.md`, `docs/constitution.md`, `stitch_designs/` y protocolo de Git en `cepal-ai/git.md`.
+- **Implementación completa de las 7 Especificaciones SDD (`spec-001` a `spec-007`) en `apps/mobile/lib/`, `apps/mobile/test/` y contratos `node --test`:**
+  1. `spec-001-cabecera-navegacion-modo-oscuro` (HU-01: Cabecera global Cepal, toggle Modo Claro/Oscuro y barra inferior Berry `#631D36` con las 4 pestañas).
+  2. `spec-002-panel-lateral-referencia-soporte` (HU-02: Drawer Catálogo Cepal con 4 patologías, diagnóstico offline, liberar caché temporal a 0 MB sin borrar informes, guía de 3 pasos y API/soporte).
+  3. `spec-003-escaner-foliar-camara-validacion` (HU-03: Visor foliar con retícula Lime `#D4E990`, píldoras Visor Activo y Luz Óptima, galería 64dp, obturador Berry 96dp, ajustes flash/zoom/lote y compresión 800x800).
+  4. `spec-004-informe-dictamen-flujo-guardado` (HU-04: Informe clínico en Historial tras escanear, severidad, agente causal, checklist de Plan de Manejo Agronómico, botón Consultar a Brixy IA y Guardar Dictamen).
+  5. `spec-005-historial-local-resumen-filtrado` (HU-05: Resumen sanitario 4 registros con barra segmentada Sana 25% / Alerta 50% / Crítico 25%, buscador pill y 5 chips: Todas, Mildiu, Oídio, Botrytis, Hoja Sana).
+  6. `spec-006-chat-agronomico-brixy-offline` (HU-06: Chat con Brixy IA Agro v2.4, burbujas Berry/Surface con 3 tarjetas de acción, chips rápidos Dosis azufre Oídio y Riego en envero y respaldo offline).
+  7. `spec-007-control-turnos-riego-parcelas` (HU-07: Panel ejecutivo Berry con anillo de humedad promedio 62%, zonas activas 1 de 3, tarjetas por parcela y controles Iniciar/Pausar, Configurar y Nuevo Turno).
+- **Flujo Git por ramas completado:** Cada spec se implementó en su propia rama (`spec-001-*` a `spec-007-*`) y se unió con `git merge --no-ff` a la rama `apps`.
 
 ## Aprendizajes y errores a evitar
-- Trabajar **exclusivamente** dentro de `apps/` (`apps/mobile/` y `apps/admin-panel/`). Prohibido tocar `services/`.
-- Prohibido usar emojis o `BackdropFilter` (blurs); usar solo iconos vectoriales lineales y superficies opacas de alto contraste.
-- Todas las funciones puras de lógica deben recibir `"hoy"` como parámetro explícito (nunca depender de `DateTime.now()` interno).
+- Trabajar **exclusivamente** dentro de `apps/` (`apps/mobile/` y `apps/admin-panel/`). Jamás tocar `services/`.
+- Prohibido usar emojis o `BackdropFilter`; usar solo vectores lineales (`CepalVectorIcon`) y paleta VidSana (`#902C4E` Berry, `#D4E990` Lime siempre con texto `#2F3B12`).
+- Todas las funciones puras reciben `"hoy"` como parámetro explícito.
 - Nunca hacer `git push` o `git pull` sin advertir antes rama origen y destino y pedir confirmación explícita.
 
 ## Decisiones (y por qué)
-- **Funciones puras con `"hoy"` + Contratos verificables con `node --test`:** Permite validar de inmediato los algoritmos de mapas de estado, filtros sanitarios, compresión y cálculo de turnos de riego en CLI antes de acoplar widgets.
-- **Tareas granulares (20–30 min) con `"Hecho cuando:"`:** Cada `tasks.md` sigue el orden estricto Dominio -> Datos Mock -> Controlador -> UI -> Tests con trazabilidad `RF-0X.Y`.
+- **TDD Contract-First (`node --test` + Widget Tests):** Se escribieron y ejecutaron los tests de contrato primero para cada spec (`25/25` tests en verde) antes de consolidar la capa de UI y fusionar su rama en `apps`.
 
 ## Próximos pasos
-- Ejecutar la implementación guiada por `tasks.md` empezando por la Fase 1 (Dominio y contratos `node --test`) o inicializar el esqueleto Flutter en `apps/mobile/` cuando el usuario lo indique.
+- Ejecutar o previsualizar la aplicación en emulador/dispositivo (`flutter run`) o trabajar en `apps/admin-panel/` si el usuario lo solicita.
