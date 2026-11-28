@@ -1,0 +1,18 @@
+# Credentials & Secrets (NEVER COMMIT)
+gcp-credentials.json
+*credentials*.json
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
